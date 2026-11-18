@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Editors - MP Manager</title>
+	<meta name="description" content="Text editor, hex editor and comparison tools in MP Manager.">
+	<meta property="og:title" content="MP Manager Editors">
+	<meta property="og:description" content="Text editor, hex editor and comparison tools in MP Manager.">
+	<meta property="og:type" content="website">
+	<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="../style.css">
+	<link rel="stylesheet" href="../mpmanager/docs.css?v=1">
+</head>
+<body data-page="editors">
+	<canvas id="canvas"></canvas>
+	<script src="../script.js"></script>
+
+	<div class="content-wrapper">
+		<header>
+			<h2>Abdurazaaq Mohammed</h2>
+		</header>
+
+		<nav>
+			<ul>
+				<li><a class="anim-button" href="../index.html">About Me</a></li>
+				<li><a class="anim-button" href="../mpmanager.html">MP Manager</a></li>
+				<li><a class="anim-button" href="../apk-modification.html">APK Modification</a></li>
+				<li><a class="anim-button" href="../blog.html">Blog</a></li>
+			</ul>
+		</nav>
+
+		<main>
+<section id="hero" class="hero">
+				<img class="app-icon" src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="MP Manager icon">
+				<h2>MP Manager</h2>
+				<p class="hero-tagline">A free dual pane, Material Design file manager for Android with focus on APKs and the goal to be an open source alternative to MT Manager.</p>
+				<div class="hero-badges">
+					<a class="badge download" href="https://github.com/AbdurazaaqMohammed/MP-Manager/releases">Download</a>
+					<a class="badge" href="https://github.com/AbdurazaaqMohammed/MP-Manager">GitHub <span class="star-count" data-repo="MP-Manager">★ ~</span></a>
+					<a class="badge" href="https://t.me/MP_Manager_Discussion">Telegram Discussion</a>
+				</div>
+				<div class="hero-screens">
+					<img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/Ss1.png" alt="MP Manager screenshot">
+					<img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/Ss2.png" alt="MP Manager screenshot">
+				</div>
+			</section>
+
+			<div class="docs-layout">
+				<aside class="docs-sidebar">
+					<h2>Documentation</h2>
+					<ul>
+						<li><a href="../mpmanager.html">Overview</a></li>
+						<li><a href="../mpmanager/file-manager.html">File Manager</a></li>
+						<li><a href="../mpmanager/network.html">Network</a></li>
+						<li><a href="../mpmanager/media.html">Media</a></li>
+						<li><a href="../mpmanager/apk-tools.html">APK Tools</a></li>
+						<li><a class="active" href="../mpmanager/editors.html">Editors</a></li>
+						<li><a href="../mpmanager/tools.html">Tools</a></li>
+						<li><a href="../mpmanager/ai-mcp.html">AI and MCP</a></li>
+						<li><a href="../mpmanager/changelog.html">Changelog</a></li>
+					</ul>
+				</aside>
+				<div class="docs-content">
+					<noscript><p class="noscript-note">This documentation needs JavaScript. Read the README on <a href="https://github.com/AbdurazaaqMohammed/MP-Manager">GitHub</a> instead.</p></noscript>
+				</div>
+			</div>
+		</main>
+	</div>
+
+	<div class="lightbox" id="lightbox" aria-hidden="true">
+		<button class="lightbox-btn lightbox-close" aria-label="Close">×</button>
+		<button class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">‹</button>
+		<img id="lightbox-img" src="" alt="">
+		<button class="lightbox-btn lightbox-next" aria-label="Next screenshot">›</button>
+		<div class="lightbox-caption" id="lightbox-caption"></div>
+	</div>
+
+	<script src="../mpmanager/pages.js?v=1"></script>
+	<script src="../mpmanager/app.js?v=1"></script>
+</body>
+</html>
