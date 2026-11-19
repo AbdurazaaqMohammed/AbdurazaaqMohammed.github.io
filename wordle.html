@@ -1,438 +1,1705 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="stars">
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Wordle clone with customizable settings for word length, number of guesses and colors.">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<meta name="theme-color" content="#0a0e27">
+	<meta name="description" content="Wordle clone with customizable settings for word length, number of guesses, colors and themes.">
 	<link rel="icon" type="image/svg+xml" href="favicon.svg">
 	<title>Wordle</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 	<style>
-		@import url('https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap');
-		body {
-			font-family: "Lexend Deca", sans-serif;
-			text-align: center;
-			background-color: var(--bg-color, #f0f0f0);
-			color: var(--text-color, #000000);
+		/* ---------- game colors (overridden from JS) ---------- */
+		:root {
+			--c-correct: #00dbde;
+			--ink-correct: #072a2e;
+			--c-partial: #fbbf24;
+			--ink-partial: #2e2005;
+			--c-wrong: #2b3350;
+			--ink-wrong: #aeb6cf;
+			--tile-size: 56px;
+			--tile-gap: 8px;
 		}
 
-		#gameBoard {
-			display: grid;
-			justify-content: center;
-			margin-top: 20px;
+		/* ---------- themes ---------- */
+		:root, html[data-theme="stars"] {
+			color-scheme: dark;
+			--page-bg: linear-gradient(180deg, #0a0e27, #1e1b4b 55%, #312e81);
+			--text: #e0e6ed;
+			--text-dim: #8f9ab0;
+			--accent: #00dbde;
+			--accent-2: #818cf8;
+			--panel-bg: rgba(255, 255, 255, 0.04);
+			--panel-line: rgba(255, 255, 255, 0.09);
+			--panel-blur: blur(14px);
+			--tile-bg: rgba(255, 255, 255, 0.045);
+			--tile-line: rgba(255, 255, 255, 0.1);
+			--tile-line-active: rgba(129, 140, 248, 0.55);
+			--dot: rgba(255, 255, 255, 0.32);
+			--dot-active: rgba(201, 209, 255, 0.85);
+			--key-bg: rgba(255, 255, 255, 0.06);
+			--key-line: rgba(99, 102, 241, 0.28);
+			--key-text: #c5cdd8;
+			--card-shadow: 0 18px 50px rgba(2, 4, 18, 0.55);
+			--starfield: block;
+		}
+
+		html[data-theme="light"] {
+			color-scheme: light;
+			--page-bg: #f6f3ec;
+			--text: #26241d;
+			--text-dim: #7c766a;
+			--accent: #0e8f92;
+			--accent-2: #5b5bd6;
+			--panel-bg: #fffdf8;
+			--panel-line: #e3ddd0;
+			--panel-blur: none;
+			--tile-bg: #fffdf8;
+			--tile-line: #d9d2c2;
+			--tile-line-active: #9a94d6;
+			--dot: #c2bbaa;
+			--dot-active: #7a72c9;
+			--key-bg: #f0ece2;
+			--key-line: #ddd6c7;
+			--key-text: #3a372f;
+			--card-shadow: 0 16px 40px rgba(60, 52, 30, 0.16);
+			--starfield: none;
+		}
+
+		html[data-theme="dark"] {
+			color-scheme: dark;
+			--page-bg: #16161d;
+			--text: #e4e4ea;
+			--text-dim: #8b8b98;
+			--accent: #4ade80;
+			--accent-2: #818cf8;
+			--panel-bg: #1e1e26;
+			--panel-line: #2e2e3a;
+			--panel-blur: none;
+			--tile-bg: #20202a;
+			--tile-line: #33333f;
+			--tile-line-active: #6f77c9;
+			--dot: #474757;
+			--dot-active: #8f96dd;
+			--key-bg: #26262f;
+			--key-line: #383844;
+			--key-text: #c9c9d4;
+			--card-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+			--starfield: none;
+		}
+
+		html[data-theme="black"] {
+			color-scheme: dark;
+			--page-bg: #000;
+			--text: #f1f1f1;
+			--text-dim: #8a8a8a;
+			--accent: #34d399;
+			--accent-2: #a5b4fc;
+			--panel-bg: #0a0a0a;
+			--panel-line: #222;
+			--panel-blur: none;
+			--tile-bg: #050505;
+			--tile-line: #1f1f1f;
+			--tile-line-active: #555;
+			--dot: #333;
+			--dot-active: #999;
+			--key-bg: #101010;
+			--key-line: #242424;
+			--key-text: #d6d6d6;
+			--card-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+			--starfield: none;
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			touch-action: manipulation;
+		}
+
+		html, body {
+			height: 100%;
+		}
+
+		body {
+			background: var(--page-bg);
+			font-family: "Lexend Deca", system-ui, sans-serif;
+			color: var(--text);
+			user-select: none;
+			-webkit-user-select: none;
+			overscroll-behavior: none;
+		}
+
+		#starfield {
+			position: fixed;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			z-index: 0;
+			pointer-events: none;
+			display: var(--starfield);
+		}
+
+		.game-container {
+			position: relative;
+			z-index: 1;
+			height: 100vh;
+			height: 100dvh;
+			max-width: 640px;
+			margin: 0 auto;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 12px 16px calc(10px + env(safe-area-inset-bottom));
+		}
+
+		/* ---------- header ---------- */
+		.top-bar {
+			width: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
 			gap: 10px;
 		}
 
-		.tile {
-			width: 50px;
-			height: 50px;
+		.top-bar a {
+			color: var(--text-dim);
+			text-decoration: none;
+			font-size: 14px;
+			transition: color 0.2s ease;
+			padding: 6px 4px;
+			white-space: nowrap;
+		}
+
+		.top-bar a:hover {
+			color: var(--accent);
+		}
+
+		.brand {
+			font-weight: 300;
+			font-size: clamp(15px, 5.4vmin, 28px);
+			letter-spacing: 0.3em;
+			text-indent: 0.3em;
+			color: var(--text);
+			white-space: nowrap;
+		}
+
+		.brand .o {
+			position: relative;
+			display: inline-block;
+		}
+
+		.brand .o::after {
+			content: '';
+			position: absolute;
+			left: -14%;
+			top: 14%;
+			width: 128%;
+			height: 78%;
+			border: 1px solid var(--accent-2);
+			border-radius: 50%;
+			opacity: 0.45;
+			transform: rotate(-18deg);
+			animation: orbit 14s linear infinite;
+			pointer-events: none;
+		}
+
+		@keyframes orbit {
+			from { transform: rotate(-18deg); }
+			to { transform: rotate(342deg); }
+		}
+
+		.icon-btn {
 			display: flex;
-			justify-content: center;
 			align-items: center;
-			font-size: 24px;
-			border: 1px solid #999;
-			background-color: var(--default-tile-color, #ddd);
-			text-transform: uppercase;
+			justify-content: center;
+			width: 36px;
+			height: 36px;
+			border-radius: 50%;
+			background: var(--panel-bg);
+			border: 1px solid var(--panel-line);
+			color: var(--text-dim);
+			font-size: 17px;
+			cursor: pointer;
+			transition: all 0.25s ease;
 		}
 
-		.correct {
-			background-color: var(--correct-tile-color, green);
-			color: white;
+		.icon-btn:hover {
+			color: var(--text);
+			border-color: var(--accent-2);
+			transform: translateY(-2px);
 		}
 
-		.partial {
-			background-color: var(--partial-tile-color, yellow);
+		.header-actions {
+			display: flex;
+			gap: 8px;
 		}
 
-		.wrong {
-			background-color: var(--wrong-tile-color, gray);
+		.streak-chip {
+			align-self: center;
+			font-size: 12px;
+			color: var(--accent);
+			border: 1px solid var(--panel-line);
+			border-radius: 20px;
+			padding: 4px 12px;
+			background: var(--panel-bg);
+			opacity: 0;
+			transform: translateY(-4px);
+			transition: opacity 0.4s ease, transform 0.4s ease;
+			white-space: nowrap;
 		}
 
-		#message {
-			margin-top: 20px;
-			font-size: 18px;
+		.streak-chip.show {
+			opacity: 1;
+			transform: translateY(0);
 		}
 
-		button {
-			margin-top: 20px;
-			padding: 10px 20px;
-			font-size: 16px;
+		/* ---------- board ---------- */
+		.board-wrap {
+			flex: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			padding: 6px 0;
 		}
 
-		#settingsDialog {
-			position: fixed;
-			top: 50%;
+		.board {
+			display: grid;
+			gap: var(--tile-gap);
+		}
+
+		.row {
+			position: relative;
+			display: grid;
+			grid-template-columns: repeat(var(--cols, 5), var(--tile-size));
+			gap: var(--tile-gap);
+		}
+
+		.tile {
+			position: relative;
+			width: var(--tile-size);
+			height: var(--tile-size);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: var(--tile-bg);
+			border: 1px solid var(--tile-line);
+			border-radius: 6px;
+			transition: border-color 0.3s ease, background 0.3s ease;
+		}
+
+		/* faint star-point in empty tiles — the board is a star chart */
+		.tile::before {
+			content: '';
+			position: absolute;
 			left: 50%;
-			transform: translate(-50%, -50%);
-			background: white;
-			border: 1px solid #ccc;
-			padding: 20px;
-			display: none;
-			z-index: 1000;
+			top: 50%;
+			width: 4px;
+			height: 4px;
+			margin: -2px 0 0 -2px;
+			border-radius: 50%;
+			background: var(--dot);
+			animation: twinkle 3.4s ease-in-out infinite;
+			transition: opacity 0.3s ease;
 		}
 
-		#overlay {
-			position: fixed;
-			top: 0;
-			left: 0;
+		@keyframes twinkle {
+			0%, 100% { opacity: 0.55; }
+			50% { opacity: 1; }
+		}
+
+		.row.active .tile {
+			border-color: var(--tile-line-active);
+		}
+
+		.row.active .tile::before {
+			background: var(--dot-active);
+			animation-duration: 1.8s;
+		}
+
+		.tile.filled::before {
+			opacity: 0;
+			animation: none;
+		}
+
+		.tile .ltr {
+			font-family: "Space Grotesk", sans-serif;
+			font-weight: 600;
+			font-size: calc(var(--tile-size) * 0.52);
+			line-height: 1;
+			text-transform: uppercase;
+			color: var(--text);
+		}
+
+		.tile.filled .ltr {
+			animation: letterPop 0.18s ease-out;
+		}
+
+		@keyframes letterPop {
+			from { transform: scale(0.72); opacity: 0; }
+			60% { transform: scale(1.08); opacity: 1; }
+			to { transform: scale(1); opacity: 1; }
+		}
+
+		/* supernova reveal — radial bloom instead of the usual flip */
+		.tile.reveal {
+			animation: supernova 0.52s ease both;
+		}
+
+		@keyframes supernova {
+			0% {
+				background: var(--tile-bg);
+				border-color: var(--tile-line);
+				transform: scale(1);
+			}
+			45% {
+				transform: scale(1.07);
+				border-color: var(--rev);
+			}
+			100% {
+				background: var(--rev);
+				border-color: var(--rev);
+				transform: scale(1);
+			}
+		}
+
+		.tile.reveal .ltr {
+			animation: ltrReveal 0.52s ease both;
+		}
+
+		@keyframes ltrReveal {
+			0%, 30% { color: var(--text); opacity: 0.35; }
+			100% { color: var(--ink); opacity: 1; }
+		}
+
+		.tile.r-correct { --rev: var(--c-correct); --ink: var(--ink-correct); }
+		.tile.r-partial { --rev: var(--c-partial); --ink: var(--ink-partial); }
+		.tile.r-wrong { --rev: var(--c-wrong); --ink: var(--ink-wrong); }
+
+		/* tiny spark drifting off correct tiles */
+		.tile.r-correct::after {
+			content: '';
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			width: 5px;
+			height: 5px;
+			margin: -3px 0 0 -3px;
+			background: var(--c-correct);
+			border-radius: 1px;
+			transform: rotate(45deg);
+			animation: spark 0.9s ease-out 0.25s both;
+			pointer-events: none;
+		}
+
+		@keyframes spark {
+			0% { opacity: 0; transform: rotate(45deg) scale(0.4); }
+			30% { opacity: 0.9; }
+			100% { opacity: 0; transform: rotate(45deg) scale(1) translateY(-20px); }
+		}
+
+		.row.shake {
+			animation: shake 0.36s ease;
+		}
+
+		@keyframes shake {
+			0%, 100% { transform: translateX(0); }
+			25% { transform: translateX(-6px); }
+			50% { transform: translateX(5px); }
+			75% { transform: translateX(-3px); }
+		}
+
+		/* win: gentle wave lift */
+		.row.win .tile {
+			animation: wave 0.55s ease both;
+			animation-delay: calc(var(--i) * 90ms);
+		}
+
+		@keyframes wave {
+			0% { transform: translateY(0); }
+			40% { transform: translateY(-9px); }
+			100% { transform: translateY(0); }
+		}
+
+		.row.lose .tile {
+			transition: opacity 0.6s ease, filter 0.6s ease;
+			opacity: 0.55;
+			filter: saturate(0.3);
+		}
+
+		.constellation {
+			position: absolute;
+			inset: 0;
 			width: 100%;
 			height: 100%;
-			background: rgba(0, 0, 0, 0.5);
-			display: none;
-			z-index: 999;
-		}
-		
-		.keyboard {
-			display: grid;
-			place-content: center;
-			gap: 5px;
-		}
-		
-		.row1 {
-			margin-top: 20px;
-			grid-template-columns: repeat(10, 0fr);
-		}
-		
-		.row2 {
-			margin-top: 5px;
-			grid-template-columns: repeat(9, 0fr);
+			pointer-events: none;
+			overflow: visible;
 		}
 
-		.row3 {
-			margin-top: 5px;
-			grid-template-columns: repeat(10, 0fr);
+		.constellation line {
+			stroke: var(--c-correct);
+			stroke-width: 1.4;
+			opacity: 0.85;
+		}
+
+		.constellation circle {
+			fill: var(--c-correct);
+		}
+
+		/* ---------- keyboard ---------- */
+		.kb {
+			width: 100%;
+			max-width: 500px;
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+		}
+
+		.krow {
+			display: flex;
+			gap: 6px;
+			justify-content: center;
 		}
 
 		.key {
-			width: 6vw;
-			height: 6vh;
-			padding: 5px;
-			font-size: 18px;
+			flex: 1;
+			max-width: 44px;
+			height: clamp(44px, 7.2vh, 56px);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: var(--key-bg);
+			border: 1px solid var(--key-line);
+			border-radius: 6px;
+			color: var(--key-text);
+			font-family: "Space Grotesk", sans-serif;
+			font-weight: 500;
+			font-size: clamp(13px, 3.4vmin, 16px);
 			text-transform: uppercase;
-			background-color: var(--default-tile-color, #ddd);
-			border: 1px solid #999;
-			border-radius: 5px;
 			cursor: pointer;
-			place-content: center;
-			user-select: none;
+			transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.08s ease;
 		}
 
-		.correct {
-			background-color: var(--correct-tile-color, green);
-			color: white;
-		}
-
-		.partial {
-			background-color: var(--partial-tile-color, yellow);
-		}
-
-		.wrong {
-			background-color: var(--wrong-tile-color, gray);
+		.key.wide {
+			flex: 1.6;
+			max-width: 72px;
+			font-family: "Lexend Deca", sans-serif;
+			font-size: 11px;
+			letter-spacing: 0.08em;
 		}
 
 		.key:active {
-			transform: scale(0.9);
+			transform: scale(0.93);
+		}
+
+		.key.k-correct {
+			background: var(--c-correct);
+			border-color: var(--c-correct);
+			color: var(--ink-correct);
+		}
+
+		.key.k-partial {
+			background: var(--c-partial);
+			border-color: var(--c-partial);
+			color: var(--ink-partial);
+		}
+
+		.key.k-wrong {
+			background: var(--c-wrong);
+			border-color: var(--c-wrong);
+			color: var(--ink-wrong);
+			opacity: 0.85;
+		}
+
+		/* ---------- toast ---------- */
+		.toast {
+			position: fixed;
+			top: calc(14px + env(safe-area-inset-top));
+			left: 50%;
+			transform: translate(-50%, -12px);
+			background: var(--panel-bg);
+			border: 1px solid var(--panel-line);
+			backdrop-filter: var(--panel-blur);
+			-webkit-backdrop-filter: var(--panel-blur);
+			color: var(--text);
+			font-size: 13px;
+			padding: 9px 18px;
+			border-radius: 20px;
+			box-shadow: var(--card-shadow);
+			opacity: 0;
+			pointer-events: none;
+			z-index: 60;
+			transition: opacity 0.25s ease, transform 0.25s ease;
+		}
+
+		.toast.show {
+			opacity: 1;
+			transform: translate(-50%, 0);
+		}
+
+		/* ---------- settings modal ---------- */
+		.overlay {
+			position: fixed;
+			inset: 0;
+			background: rgba(4, 6, 16, 0.55);
+			backdrop-filter: blur(3px);
+			-webkit-backdrop-filter: blur(3px);
+			z-index: 40;
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.25s ease;
+		}
+
+		.overlay.show {
+			opacity: 1;
+			pointer-events: auto;
+		}
+
+		.modal {
+			position: fixed;
+			left: 50%;
+			top: 50%;
+			transform: translate(-50%, -50%) scale(0.96);
+			width: min(92vw, 380px);
+			max-height: 86vh;
+			overflow-y: auto;
+			background: var(--panel-bg);
+			border: 1px solid var(--panel-line);
+			backdrop-filter: var(--panel-blur);
+			-webkit-backdrop-filter: var(--panel-blur);
+			border-radius: 14px;
+			padding: 22px;
+			z-index: 50;
+			box-shadow: var(--card-shadow);
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.22s ease, transform 0.22s ease;
+		}
+
+		.modal.show {
+			opacity: 1;
+			pointer-events: auto;
+			transform: translate(-50%, -50%) scale(1);
+		}
+
+		.modal h2 {
+			font-size: 15px;
+			font-weight: 500;
+			letter-spacing: 0.14em;
+			text-transform: uppercase;
+			color: var(--text-dim);
+			margin-bottom: 18px;
+		}
+
+		.setting {
+			margin-bottom: 18px;
+		}
+
+		.setting label {
+			display: block;
+			font-size: 12px;
+			color: var(--text-dim);
+			margin-bottom: 8px;
+			letter-spacing: 0.05em;
+		}
+
+		.seg {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+		}
+
+		.seg button {
+			flex: 1;
+			min-width: 34px;
+			padding: 8px 4px;
+			background: var(--key-bg);
+			border: 1px solid var(--key-line);
+			border-radius: 7px;
+			color: var(--key-text);
+			font-family: inherit;
+			font-size: 13px;
+			cursor: pointer;
+			transition: all 0.2s ease;
+		}
+
+		.seg button:hover {
+			border-color: var(--accent-2);
+		}
+
+		.seg button.on {
+			background: var(--accent-2);
+			border-color: var(--accent-2);
+			color: #fff;
+		}
+
+		.swatches {
+			display: flex;
+			gap: 10px;
+			align-items: center;
+		}
+
+		.swatch {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			gap: 5px;
+			align-items: center;
+			font-size: 10.5px;
+			color: var(--text-dim);
+		}
+
+		.swatch-btn {
+			width: 100%;
+			height: 34px;
+			border: 1px solid var(--key-line);
+			border-radius: 7px;
+			background: var(--key-bg);
+			cursor: pointer;
+			transition: transform 0.15s ease, border-color 0.2s ease;
+		}
+
+		.swatch-btn:hover {
+			border-color: var(--accent-2);
+			transform: translateY(-1px);
+		}
+
+		/* custom color picker */
+		.cpicker {
+			position: fixed;
+			width: 216px;
+			background: var(--panel-bg);
+			border: 1px solid var(--panel-line);
+			backdrop-filter: var(--panel-blur);
+			-webkit-backdrop-filter: var(--panel-blur);
+			border-radius: 12px;
+			padding: 14px;
+			z-index: 55;
+			box-shadow: var(--card-shadow);
+			display: none;
+		}
+
+		.cpicker.show {
+			display: block;
+			animation: pickerIn 0.18s ease;
+		}
+
+		@keyframes pickerIn {
+			from { opacity: 0; transform: translateY(4px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+		.cpad {
+			position: relative;
+			height: 120px;
+			border-radius: 8px;
+			background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+			cursor: crosshair;
+			touch-action: none;
+		}
+
+		.cpad-fill {
+			position: absolute;
+			inset: 0;
+			border-radius: 8px;
+		}
+
+		.cpad-cursor {
+			position: absolute;
+			width: 12px;
+			height: 12px;
+			border: 2px solid #fff;
+			border-radius: 50%;
+			transform: translate(-50%, -50%);
+			box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+			pointer-events: none;
+		}
+
+		.chue {
+			position: relative;
+			height: 12px;
+			margin-top: 12px;
+			border-radius: 6px;
+			background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+			cursor: pointer;
+			touch-action: none;
+		}
+
+		.chue-cursor {
+			position: absolute;
+			top: -2px;
+			width: 6px;
+			height: 16px;
+			background: #fff;
+			border-radius: 3px;
+			transform: translateX(-50%);
+			box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+			pointer-events: none;
+		}
+
+		.cfoot {
+			display: flex;
+			gap: 8px;
+			margin-top: 12px;
+			align-items: center;
+		}
+
+		.cprev {
+			width: 34px;
+			height: 30px;
+			border-radius: 7px;
+			border: 1px solid var(--key-line);
+			flex-shrink: 0;
+		}
+
+		.chex {
+			flex: 1;
+			min-width: 0;
+			background: var(--key-bg);
+			border: 1px solid var(--key-line);
+			border-radius: 7px;
+			color: var(--key-text);
+			font-family: "Space Grotesk", monospace;
+			font-size: 13px;
+			padding: 6px 10px;
+			outline: none;
+		}
+
+		.chex:focus {
+			border-color: var(--accent-2);
+		}
+
+		.cpresets {
+			display: flex;
+			gap: 6px;
+			margin-top: 12px;
+			flex-wrap: wrap;
+		}
+
+		.cpresets button {
+			width: 24px;
+			height: 24px;
+			border-radius: 50%;
+			border: 1px solid rgba(128, 128, 128, 0.4);
+			cursor: pointer;
+			transition: transform 0.15s ease;
+		}
+
+		.cpresets button:hover {
+			transform: scale(1.18);
+		}
+
+		.reset-link {
+			background: none;
+			border: none;
+			color: var(--accent);
+			font-family: inherit;
+			font-size: 12px;
+			cursor: pointer;
+			padding: 0;
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+
+		/* ---------- end card ---------- */
+		.endcard {
+			position: fixed;
+			left: 50%;
+			top: 50%;
+			transform: translate(-50%, -50%) scale(0.95);
+			width: min(90vw, 340px);
+			background: var(--panel-bg);
+			border: 1px solid var(--panel-line);
+			backdrop-filter: var(--panel-blur);
+			-webkit-backdrop-filter: var(--panel-blur);
+			border-radius: 16px;
+			padding: 28px 24px;
+			text-align: center;
+			z-index: 50;
+			box-shadow: var(--card-shadow);
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.3s ease 0.15s, transform 0.3s ease 0.15s;
+		}
+
+		.endcard.show {
+			opacity: 1;
+			pointer-events: auto;
+			transform: translate(-50%, -50%) scale(1);
+		}
+
+		.endcard h2 {
+			font-size: 19px;
+			font-weight: 400;
+			color: var(--text);
+			margin-bottom: 6px;
+		}
+
+		.endcard .word-row {
+			display: flex;
+			justify-content: center;
+			gap: 6px;
+			margin: 16px 0 20px;
+		}
+
+		.endcard .word-row .mini {
+			width: 40px;
+			height: 44px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 5px;
+			font-family: "Space Grotesk", sans-serif;
+			font-weight: 600;
+			font-size: 22px;
+			animation: letterPop 0.3s ease both;
+			animation-delay: calc(var(--i) * 70ms);
+		}
+
+		.end-stats {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 8px;
+			margin-bottom: 20px;
+		}
+
+		.end-stats .stat b {
+			display: block;
+			font-size: 19px;
+			font-weight: 500;
+			color: var(--accent);
+		}
+
+		.end-stats .stat span {
+			font-size: 10px;
+			color: var(--text-dim);
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+		}
+
+		.play-again {
+			padding: 12px 28px;
+			background: var(--accent-2);
+			border: 1px solid var(--accent-2);
+			border-radius: 9px;
+			color: #fff;
+			font-family: inherit;
+			font-size: 14px;
+			cursor: pointer;
+			transition: transform 0.2s ease, filter 0.2s ease;
+		}
+
+		.play-again:hover {
+			transform: translateY(-2px);
+			filter: brightness(1.12);
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after {
+				animation-duration: 0.01ms !important;
+				animation-iteration-count: 1 !important;
+				transition-duration: 0.01ms !important;
+			}
 		}
 	</style>
 </head>
 <body>
-	<button id="openSettings">Settings</button>
-	<div id="gameBoard"></div>
-	<p id="message"></p>
-	<button id="restartGame" style="display:none; width: 100%;">Restart Game</button>
+	<canvas id="starfield"></canvas>
 
-	<div id="overlay"></div>
-	<div id="settingsDialog">
-		<h2>Settings</h2>
-		<label for="wordLength">Word Length:</label>
-		<select id="wordLength">
-			<option value="3">3</option>
-			<option value="4">4</option>
-			<option value="5" selected>5</option>
-			<option value="6">6</option>
-			<option value="7">7</option>
-			<option value="8">8</option>
-			<option value="9">9</option>
-			<option value="10">10</option>
-		</select>
-		<br><br>
-		<label for="numberOfGuesses">Number of Guesses:</label>
-		<select id="numberOfGuesses">
-			<option value="4">4</option>
-			<option value="5" selected>5</option>
-			<option value="6">6</option>
-			<option value="7">7</option>
-			<option value="8">8</option>
-		</select>
-		<br><br>
-		<label for="bgColor">Background Color:</label>
-		<input type="color" id="bgColor">
-		<br><br>
-		<label for="textColor">Text Color:</label>
-		<input type="color" id="textColor">
-		<br><br>
-		<label for="defaultTileColor">Default Tile Color:</label>
-		<input type="color" id="defaultTileColor">
-		<br><br>
-		<label for="correctTileColor">Correct Tile Color:</label>
-		<input type="color" id="correctTileColor">
-		<br><br>
-		<label for="partialTileColor">Partial Tile Color:</label>
-		<input type="color" id="partialTileColor">
-		<br><br>
-		<label for="wrongTileColor">Wrong Tile Color:</label>
-		<input type="color" id="wrongTileColor">
-		<br><br>
-		<button id="closeSettings">Close</button>
+	<div class="game-container">
+		<div class="top-bar">
+			<a href="index.html">&larr; Home</a>
+			<div class="brand">W<span class="o">O</span>RDLE</div>
+			<div class="header-actions">
+				<span class="streak-chip" id="streakChip"></span>
+				<button class="icon-btn" id="newGameBtn" title="New game" aria-label="New game">&#x21bb;</button>
+				<button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">&#x2699;</button>
+			</div>
+		</div>
+
+		<div class="board-wrap">
+			<div class="board" id="board"></div>
+		</div>
+
+		<div class="kb" id="kb"></div>
 	</div>
-	<div class="keyboard row1"></div>
-	<div class="keyboard row2"></div>
-	<div class="keyboard row3"></div>
 
+	<div class="toast" id="toast"></div>
+
+	<div class="overlay" id="overlay"></div>
+
+	<div class="modal" id="settingsModal" role="dialog" aria-label="Settings">
+		<h2>Settings</h2>
+		<div class="setting">
+			<label>Theme</label>
+			<div class="seg" id="themeSeg">
+				<button data-v="stars">Stars</button>
+				<button data-v="light">Light</button>
+				<button data-v="dark">Dark</button>
+				<button data-v="black">Black</button>
+			</div>
+		</div>
+		<div class="setting">
+			<label>Word length</label>
+			<div class="seg" id="lengthSeg">
+				<button data-v="3">3</button>
+				<button data-v="4">4</button>
+				<button data-v="5">5</button>
+				<button data-v="6">6</button>
+				<button data-v="7">7</button>
+				<button data-v="8">8</button>
+				<button data-v="9">9</button>
+				<button data-v="10">10</button>
+			</div>
+		</div>
+		<div class="setting">
+			<label>Guesses</label>
+			<div class="seg" id="guessSeg">
+				<button data-v="4">4</button>
+				<button data-v="5">5</button>
+				<button data-v="6">6</button>
+				<button data-v="7">7</button>
+				<button data-v="8">8</button>
+			</div>
+		</div>
+		<div class="setting">
+			<label>Tile colors</label>
+			<div class="swatches">
+				<div class="swatch"><button class="swatch-btn" data-target="correct" aria-label="Correct tile color"></button><span>Correct</span></div>
+				<div class="swatch"><button class="swatch-btn" data-target="partial" aria-label="Partial tile color"></button><span>Partial</span></div>
+				<div class="swatch"><button class="swatch-btn" data-target="wrong" aria-label="Wrong tile color"></button><span>Wrong</span></div>
+			</div>
+		</div>
+		<div class="setting" style="text-align:center; margin-bottom:4px;">
+			<button class="reset-link" id="resetColors">Reset colors</button>
+		</div>
+	</div>
+
+	<div class="endcard" id="endcard"></div>
+
+	<div class="cpicker" id="cpicker">
+		<div class="cpad" id="cpad">
+			<div class="cpad-fill" id="cpadFill"></div>
+			<div class="cpad-cursor" id="cpadCursor"></div>
+		</div>
+		<div class="chue" id="chue"><div class="chue-cursor" id="chueCursor"></div></div>
+		<div class="cfoot">
+			<div class="cprev" id="cprev"></div>
+			<input class="chex" id="chex" spellcheck="false" autocomplete="off" maxlength="6" aria-label="Hex color">
+		</div>
+		<div class="cpresets" id="cpresets"></div>
+	</div>
+
+	<script src="wordle-dict.js"></script>
 	<script>
+		/* ---------- word lists ---------- */
 		const words = {
-			3: ['cat', 'dog', 'bat', 'sun', 'pen'],
-			4: ['tree', 'frog', 'cake', 'snow', 'glow'],
-			5: ['apple', 'grape', 'table', 'flame', 'brick'],
-			6: ['school', 'planet', 'guitar', 'flight', 'pencil'],
-			7: ['picture', 'diamond', 'journey', 'kitchen', 'fishing'],
-			8: ['umbrella', 'sandwich', 'elephant', 'keyboard', 'football'],
-			9: ['adventure', 'chocolate', 'pineapple', 'continent', 'lightning'],
-			10: ['basketball', 'technology', 'watermelon', 'application', 'foundation']
+			3: ['cat', 'dog', 'sun', 'pen', 'bat', 'map', 'sky', 'tea', 'red', 'ice', 'oak', 'art', 'ash', 'bay', 'cow', 'den', 'elk', 'fog', 'gem', 'gym', 'hue', 'ink', 'jam', 'key', 'leg', 'mix', 'nap', 'owl', 'pit', 'ram', 'sea', 'tin', 'van', 'wax', 'zip', 'arc', 'bit', 'cap', 'dew', 'elm', 'fig', 'hub', 'ion', 'jet', 'kit', 'log', 'mug', 'net', 'orb', 'paw', 'top', 'urn', 'vet', 'web'],
+			4: ['star', 'moon', 'wind', 'fire', 'rain', 'gold', 'lake', 'bird', 'fish', 'king', 'rock', 'ship', 'wolf', 'iron', 'buzz', 'dive', 'echo', 'hawk', 'jolt', 'kilo', 'lime', 'mint', 'node', 'opal', 'path', 'sage', 'tide', 'vane', 'wisp', 'zeal', 'bolt', 'claw', 'dawn', 'dusk', 'fern', 'mist', 'nova', 'veil', 'cove', 'glee', 'husk', 'knit', 'loft', 'myth', 'pact', 'quip', 'roam', 'swan', 'plum', 'toll'],
+			5: ['apple', 'grape', 'table', 'flame', 'brick', 'orbit', 'gleam', 'frost', 'amber', 'blaze', 'chord', 'drift', 'epoch', 'hover', 'index', 'jewel', 'karma', 'latch', 'mango', 'niche', 'pearl', 'quirk', 'raven', 'spice', 'tulip', 'vault', 'wagon', 'xenon', 'zebra', 'yacht', 'prism', 'spark', 'torch', 'cedar', 'bread', 'cloud', 'dance', 'ember', 'flute', 'ghost', 'honey', 'ivory', 'jelly', 'lemon', 'noble', 'olive', 'piano', 'river', 'storm', 'tiger', 'unity', 'voice', 'wheat', 'fjord', 'glyph', 'eagle'],
+			6: ['planet', 'guitar', 'flight', 'pencil', 'galaxy', 'meteor', 'rocket', 'marvel', 'silver', 'breeze', 'candle', 'falcon', 'garnet', 'hollow', 'island', 'jasper', 'lagoon', 'marble', 'nectar', 'orchid', 'pebble', 'quartz', 'ribbon', 'summit', 'timber', 'velvet', 'walnut', 'anchor', 'bridge', 'cactus', 'emblem', 'forest', 'frozen', 'hazard', 'insect', 'jungle', 'kettle', 'legend', 'magnet', 'orange', 'plunge', 'quiver', 'saddle', 'temple', 'unwind', 'violet', 'wonder', 'domain'],
+			7: ['picture', 'diamond', 'journey', 'kitchen', 'fishing', 'horizon', 'station', 'gravity', 'quantum', 'jupiter', 'eclipse', 'lantern', 'orchard', 'phantom', 'mercury', 'martian', 'balance', 'capture', 'emerald', 'fortune', 'gazelle', 'harvest', 'jasmine', 'kingdom', 'liberty', 'mystery', 'natural', 'octagon', 'pattern', 'quality', 'sunrise', 'triumph', 'veteran', 'whisper', 'voyager'],
+			8: ['umbrella', 'sandwich', 'elephant', 'keyboard', 'football', 'asteroid', 'starfish', 'festival', 'mountain', 'alphabet', 'birthday', 'cinnamon', 'dinosaur', 'gasoline', 'hospital', 'magazine', 'notebook', 'obsidian', 'snowfall', 'sapphire', 'seahorse', 'twilight', 'universe'],
+			9: ['adventure', 'chocolate', 'pineapple', 'continent', 'lightning', 'astronaut', 'telescope', 'satellite', 'meteorite', 'spacewalk', 'champagne', 'crocodile', 'homestead', 'milestone', 'narrative', 'orchestra', 'radiation', 'starburst', 'waterfall', 'xylophone', 'astronomy', 'gravitate'],
+			10: ['basketball', 'technology', 'watermelon', 'generation', 'foundation', 'spacecraft', 'astronomer', 'hyperdrive', 'wavelength', 'lighthouse', 'motorcycle', 'strawberry', 'trampoline', 'volleyball', 'wanderlust', 'chimpanzee', 'heliopause', 'transistor', 'underneath', 'wildflower']
 		};
+
+		/* ---------- dictionary (common English words, 3-10 letters) ---------- */
+		const dictionary = new Set(WORDLE_DICTIONARY.split(" "));
+		/* dictionary data lives in wordle-dict.js */
+
+		/* ---------- theme defaults for tile colors ---------- */
+		const THEMES = {
+			stars: { correct: '#00dbde', partial: '#fbbf24', wrong: '#2b3350' },
+			light: { correct: '#3a9e63', partial: '#e0a63c', wrong: '#cfc9b8' },
+			dark: { correct: '#4ade80', partial: '#facc15', wrong: '#3a3a46' },
+			black: { correct: '#34d399', partial: '#fbbf24', wrong: '#20202a' }
+		};
+
+		const $ = (id) => document.getElementById(id);
+		const store = {
+			get(k, d) {
+				try { const v = localStorage.getItem('wordle.' + k); return v === null ? d : JSON.parse(v); }
+				catch (e) { return d; }
+			},
+			set(k, v) { localStorage.setItem('wordle.' + k, JSON.stringify(v)); }
+		};
+
+		let theme = store.get('theme', 'stars');
+		let wordLength = store.get('length', 5);
+		let maxGuesses = store.get('guesses', 6);
+		let customColors = store.get('colors', null); // {correct, partial, wrong} or null
 
 		let targetWord = '';
 		let currentGuess = '';
 		let guessCount = 0;
+		let revealing = false;
+		let over = false;
 
-		document.getElementById('openSettings').addEventListener('click', () => {
-			document.getElementById('overlay').style.display = 'block';
-			document.getElementById('settingsDialog').style.display = 'block';
-		});
+		/* ---------- color helpers ---------- */
+		function luminance(hex) {
+			const n = parseInt(hex.slice(1), 16);
+			const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+			return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+		}
 
-		document.getElementById('closeSettings').addEventListener('click', () => {
-			document.getElementById('overlay').style.display = 'none';
-			document.getElementById('settingsDialog').style.display = 'none';
-			applySettings();
-		});
+		function inkFor(hex) {
+			return luminance(hex) > 0.5 ? '#111418' : '#f4f6fa';
+		}
 
-		document.getElementById('restartGame').addEventListener('click', startGame);
+		function colors() {
+			const def = THEMES[theme] || THEMES.stars;
+			return customColors || def;
+		}
 
-		function loadSettings() {
-			const settings = {
-				bgColor: localStorage.getItem('bgColor') || '#f0f0f0',
-				textColor: localStorage.getItem('textColor') || '#000000',
-				defaultTileColor: localStorage.getItem('defaultTileColor') || '#dddddd',
-				correctTileColor: localStorage.getItem('correctTileColor') || '#90ee90',
-				partialTileColor: localStorage.getItem('partialTileColor') || '#eee600',
-				wrongTileColor: localStorage.getItem('wrongTileColor') || '#a9a9a9'
+		function applyColors() {
+			const c = colors();
+			const root = document.documentElement.style;
+			root.setProperty('--c-correct', c.correct);
+			root.setProperty('--ink-correct', inkFor(c.correct));
+			root.setProperty('--c-partial', c.partial);
+			root.setProperty('--ink-partial', inkFor(c.partial));
+			root.setProperty('--c-wrong', c.wrong);
+			root.setProperty('--ink-wrong', inkFor(c.wrong));
+			for (const b of document.querySelectorAll('.swatch-btn')) {
+				b.style.background = c[b.dataset.target];
+			}
+		}
+
+		function applyTheme() {
+			document.documentElement.setAttribute('data-theme', theme);
+			applyColors();
+			for (const b of $('themeSeg').children) b.classList.toggle('on', b.dataset.v === theme);
+			if (theme === 'stars') startStarfield();
+			else stopStarfield();
+		}
+
+		/* ---------- starfield (same as the rest of the site) ---------- */
+		let rafId = null;
+
+		function startStarfield() {
+			if (rafId !== null) return;
+			const canvas = $('starfield');
+			const ctx = canvas.getContext('2d');
+			canvas.width = window.innerWidth;
+			canvas.height = window.innerHeight;
+
+			const stars = [];
+			const numStars = Math.min(150, Math.max(40, Math.floor(window.innerWidth * window.innerHeight / 12000)));
+			const mouse = { x: null, y: null };
+			const connectionDistance = 130;
+
+			for (let i = 0; i < numStars; i++) {
+				stars.push({
+					x: Math.random() * canvas.width,
+					y: Math.random() * canvas.height,
+					size: Math.random() * 2 + 0.5,
+					speedX: (Math.random() - 0.5) * 0.3,
+					speedY: (Math.random() - 0.5) * 0.3,
+					opacity: Math.random() * 0.5 + 0.3
+				});
+			}
+
+			function drawConnections() {
+				for (let i = 0; i < stars.length; i++) {
+					for (let j = i + 1; j < stars.length; j++) {
+						const dx = stars[i].x - stars[j].x;
+						const dy = stars[i].y - stars[j].y;
+						const dist = Math.sqrt(dx * dx + dy * dy);
+						if (dist < connectionDistance) {
+							ctx.strokeStyle = 'rgba(99, 102, 241, ' + (0.15 * (1 - dist / connectionDistance)).toFixed(3) + ')';
+							ctx.lineWidth = 0.5;
+							ctx.beginPath();
+							ctx.moveTo(stars[i].x, stars[i].y);
+							ctx.lineTo(stars[j].x, stars[j].y);
+							ctx.stroke();
+						}
+					}
+
+					if (mouse.x !== null && mouse.y !== null) {
+						const dx = stars[i].x - mouse.x;
+						const dy = stars[i].y - mouse.y;
+						const dist = Math.sqrt(dx * dx + dy * dy);
+						if (dist < connectionDistance) {
+							ctx.strokeStyle = 'rgba(0, 219, 222, ' + (0.4 * (1 - dist / connectionDistance)).toFixed(3) + ')';
+							ctx.lineWidth = 1;
+							ctx.beginPath();
+							ctx.moveTo(stars[i].x, stars[i].y);
+							ctx.lineTo(mouse.x, mouse.y);
+							ctx.stroke();
+						}
+					}
+				}
+			}
+
+			function frame() {
+				ctx.clearRect(0, 0, canvas.width, canvas.height);
+				for (const star of stars) {
+					star.x += star.speedX;
+					star.y += star.speedY;
+					if (star.x < 0 || star.x > canvas.width) star.speedX *= -1;
+					if (star.y < 0 || star.y > canvas.height) star.speedY *= -1;
+					ctx.fillStyle = 'rgba(255, 255, 255, ' + star.opacity + ')';
+					ctx.beginPath();
+					ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+					ctx.fill();
+				}
+				drawConnections();
+				rafId = requestAnimationFrame(frame);
+			}
+
+			const onMouse = (e) => { mouse.x = e.clientX; mouse.y = e.clientY; };
+			const onResize = () => {
+				canvas.width = window.innerWidth;
+				canvas.height = window.innerHeight;
+				for (const s of stars) {
+					s.x = Math.min(s.x, canvas.width);
+					s.y = Math.min(s.y, canvas.height);
+				}
 			};
-
-			document.getElementById('bgColor').value = settings.bgColor;
-			document.getElementById('textColor').value = settings.textColor;
-			document.getElementById('defaultTileColor').value = settings.defaultTileColor;
-			document.getElementById('correctTileColor').value = settings.correctTileColor;
-			document.getElementById('partialTileColor').value = settings.partialTileColor;
-			document.getElementById('wrongTileColor').value = settings.wrongTileColor;
-			document.getElementById('numberOfGuesses').value = localStorage.getItem('numberOfGuesses') || '6';
-
-			document.body.style.setProperty('--bg-color', settings.bgColor);
-			document.body.style.setProperty('--text-color', settings.textColor);
-			document.body.style.setProperty('--default-tile-color', settings.defaultTileColor);
-			document.body.style.setProperty('--correct-tile-color', settings.correctTileColor);
-			document.body.style.setProperty('--partial-tile-color', settings.partialTileColor);
-			document.body.style.setProperty('--wrong-tile-color', settings.wrongTileColor);
+			canvas._cleanup = () => {
+				window.removeEventListener('mousemove', onMouse);
+				window.removeEventListener('resize', onResize);
+			};
+			window.addEventListener('mousemove', onMouse);
+			window.addEventListener('resize', onResize);
+			rafId = requestAnimationFrame(frame);
 		}
 
-		function saveSettings() {
-			localStorage.setItem('bgColor', document.getElementById('bgColor').value);
-			localStorage.setItem('textColor', document.getElementById('textColor').value);
-			localStorage.setItem('defaultTileColor', document.getElementById('defaultTileColor').value);
-			localStorage.setItem('correctTileColor', document.getElementById('correctTileColor').value);
-			localStorage.setItem('partialTileColor', document.getElementById('partialTileColor').value);
-			localStorage.setItem('wrongTileColor', document.getElementById('wrongTileColor').value);
-			const numberOfGuesses = document.getElementById('numberOfGuesses').value;
-			if(numberOfGuesses != localStorage.getItem('numberOfGuesses') || '6') {
-				localStorage.setItem('numberOfGuesses', numberOfGuesses);
-				startGame();
+		function stopStarfield() {
+			if (rafId === null) return;
+			cancelAnimationFrame(rafId);
+			rafId = null;
+			const canvas = $('starfield');
+			if (canvas._cleanup) canvas._cleanup();
+			canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+		}
+
+		/* ---------- board ---------- */
+		function layoutBoard() {
+			const gap = 8;
+			const availW = Math.min(window.innerWidth - 32, 560);
+			const availH = window.innerHeight - 300;
+			const size = Math.max(30, Math.min(
+				64,
+				Math.floor((availW - (wordLength - 1) * gap) / wordLength),
+				Math.floor((Math.max(availH, 160) - (maxGuesses - 1) * gap) / maxGuesses)
+			));
+			document.documentElement.style.setProperty('--tile-size', size + 'px');
+			document.documentElement.style.setProperty('--tile-gap', gap + 'px');
+		}
+
+		function buildBoard() {
+			const board = $('board');
+			board.innerHTML = '';
+			for (let r = 0; r < maxGuesses; r++) {
+				const row = document.createElement('div');
+				row.className = 'row' + (r === 0 ? ' active' : '');
+				row.style.setProperty('--cols', wordLength);
+				for (let c = 0; c < wordLength; c++) {
+					const tile = document.createElement('div');
+					tile.className = 'tile';
+					tile.style.setProperty('--i', c);
+					const ltr = document.createElement('span');
+					ltr.className = 'ltr';
+					tile.appendChild(ltr);
+					row.appendChild(tile);
+				}
+				board.appendChild(row);
 			}
 		}
 
-		function applySettings() {
-			saveSettings();
-			document.body.style.setProperty('--bg-color', document.getElementById('bgColor').value);
-			document.body.style.setProperty('--text-color', document.getElementById('textColor').value);
-			document.body.style.setProperty('--default-tile-color', document.getElementById('defaultTileColor').value);
-			document.body.style.setProperty('--correct-tile-color', document.getElementById('correctTileColor').value);
-			document.body.style.setProperty('--partial-tile-color', document.getElementById('partialTileColor').value);
-			document.body.style.setProperty('--wrong-tile-color', document.getElementById('wrongTileColor').value);
+		function currentRow() {
+			return $('board').children[Math.min(guessCount, maxGuesses - 1)];
 		}
 
-		document.addEventListener('DOMContentLoaded', () => {
-			loadSettings();
-		});
+		function setActiveRow() {
+			for (const row of $('board').children) row.classList.remove('active');
+			if (!over) currentRow().classList.add('active');
+		}
 
+		function updateRow() {
+			const row = currentRow();
+			const tiles = row.children;
+			for (let i = 0; i < wordLength; i++) {
+				const tile = tiles[i];
+				const ltr = tile.firstChild;
+				if (currentGuess[i]) {
+					if (!tile.classList.contains('filled')) {
+						tile.classList.add('filled');
+						ltr.textContent = currentGuess[i];
+						ltr.style.animation = 'none';
+						ltr.offsetHeight; // restart letter pop
+						ltr.style.animation = '';
+					} else if (ltr.textContent !== currentGuess[i]) {
+						ltr.textContent = currentGuess[i];
+						ltr.style.animation = 'none';
+						ltr.offsetHeight;
+						ltr.style.animation = '';
+					}
+				} else {
+					tile.classList.remove('filled');
+					ltr.textContent = '';
+				}
+			}
+		}
+
+		function shakeRow(row) {
+			row.classList.remove('shake');
+			row.offsetHeight; // restart the shake animation
+			row.classList.add('shake');
+		}
+
+		function toast(msg) {
+			const t = $('toast');
+			t.textContent = msg;
+			t.classList.add('show');
+			clearTimeout(t._h);
+			t._h = setTimeout(() => t.classList.remove('show'), 1600);
+		}
+
+		/* ---------- game flow ---------- */
 		function startGame() {
-			const wordLength = document.getElementById('wordLength').value;
-			targetWord = getRandomWord(wordLength);
+			// buttons that trigger a restart keep keyboard focus, which would make the
+			// next Enter press fire a click on them and wipe the freshly typed word
+			if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+			targetWord = words[wordLength][Math.floor(Math.random() * words[wordLength].length)];
+			currentGuess = '';
 			guessCount = 0;
+			revealing = false;
+			over = false;
+			$('endcard').classList.remove('show');
+			$('overlay').classList.remove('show');
+			layoutBoard();
+			buildBoard();
+			buildKeyboard();
+			updateStreakChip();
+		}
+
+		function submitGuess() {
+			if (revealing || over) return;
+			if (currentGuess.length < wordLength) {
+				toast('Not enough letters');
+				shakeRow(currentRow());
+				return;
+			}
+			if (!dictionary.has(currentGuess)) {
+				toast('Not in word list');
+				shakeRow(currentRow());
+				return;
+			}
+
+			revealing = true;
+			const row = currentRow();
+			const guess = currentGuess;
+			row.classList.remove('active');
+
+			// the next guess can be typed while this one is still revealing
 			currentGuess = '';
-			document.getElementById('gameBoard').innerHTML = '';
-			document.getElementById('message').textContent = '';
-			document.getElementById('restartGame').style.display = 'none';
+			guessCount++;
+			if (guessCount < maxGuesses) setActiveRow();
 
-			const maxGuesses = parseInt(window.localStorage.getItem('numberOfGuesses') || '6');
-			createBoard(wordLength, maxGuesses);
-			createKeyboard();
-			window.addEventListener('keydown', handleKeyInput);
-		}
-
-
-		function createBoard(length, rows) {
-			const gameBoard = document.getElementById('gameBoard');
-			gameBoard.style.gridTemplateColumns = `repeat(${length}, 50px)`;
-			for (let i = 0; i < length * rows; i++) {
-				const tile = document.createElement('div');
-				tile.classList.add('tile');
-				tile.setAttribute('data-index', i);
-				gameBoard.appendChild(tile);
-			}
-		}
-
-
-		function getRandomWord(length) {
-			const wordList = words[length];
-			return wordList[Math.floor(Math.random() * wordList.length)];
-		}
-
-		function handleKeyInput(e) {
-			if (guessCount >= parseInt(window.localStorage.getItem('numberOfGuesses') || '6')) return;
-			const key = e.key.toLowerCase();
-
-			if (key === 'enter') {
-				if (currentGuess.length === targetWord.length) {
-					checkGuess();
+			// two-pass scoring (handles duplicate letters correctly)
+			const counts = {};
+			for (const ch of targetWord) counts[ch] = (counts[ch] || 0) + 1;
+			const result = new Array(wordLength).fill('wrong');
+			for (let i = 0; i < wordLength; i++) {
+				if (guess[i] === targetWord[i]) {
+					result[i] = 'correct';
+					counts[guess[i]]--;
 				}
-			} else if (key === 'backspace') {
-				if (currentGuess.length > 0) {
-					currentGuess = currentGuess.slice(0, -1);
-					updateBoard();
+			}
+			for (let i = 0; i < wordLength; i++) {
+				if (result[i] !== 'correct' && counts[guess[i]] > 0) {
+					result[i] = 'partial';
+					counts[guess[i]]--;
 				}
-			} else if (key.length === 1 && key >= 'a' && key <= 'z' && currentGuess.length < targetWord.length) {
-				currentGuess += key;
-				updateBoard();
-			}
-		}
-
-		function updateBoard() {
-			const tiles = document.querySelectorAll('.tile');
-			const start = guessCount * targetWord.length;
-			for (let i = 0; i < targetWord.length; i++) {
-				tiles[start + i].textContent = currentGuess[i] || '';
-			}
-		}
-
-		function checkGuess() {
-			const tiles = document.querySelectorAll('.tile');
-			const start = guessCount * targetWord.length;
-
-			const letterCount = {};
-			for (const char of targetWord) {
-				letterCount[char] = (letterCount[char] || 0) + 1;
 			}
 
-			const keys = document.getElementsByClassName('key');
-			for (let i = 0; i < targetWord.length; i++) {
-				if (currentGuess[i] === targetWord[i]) {
-					tiles[start + i].classList.add('correct');
-					letterCount[currentGuess[i]]--;
-					for (let j = 0; j < keys.length; j++) if(keys[j].textContent === currentGuess[i]) {
-						keys[j].classList.add('correct');
-						keys[j].classList.remove('partial');
+			const tiles = [...row.children];
+			const stagger = 150;
+			tiles.forEach((tile, i) => {
+				setTimeout(() => {
+					tile.classList.add('reveal', 'r-' + result[i]);
+					if (i === wordLength - 1) {
+						setTimeout(finishReveal, 540);
 					}
-				}
-			}
-
-			for (let i = 0; i < targetWord.length; i++) {
-				if (
-					currentGuess[i] !== targetWord[i] &&
-					letterCount[currentGuess[i]] > 0
-				) {
-					tiles[start + i].classList.add('partial');
-					for (let j = 0; j < keys.length; j++) if(keys[j].textContent === currentGuess[i]) {
-						if(!keys[j].classList.contains('correct')) keys[j].classList.add('partial');
-					}
-					letterCount[currentGuess[i]]--;
-				} else if (currentGuess[i] !== targetWord[i]) {
-					for (let j = 0; j < keys.length; j++) if(keys[j].textContent === currentGuess[i]) {
-						if(!keys[j].classList.contains('correct') && !keys[j].classList.contains('partial')) keys[j].classList.add('wrong');
-					}
-					tiles[start + i].classList.add('wrong');
-				}
-			}
-
-			if (currentGuess === targetWord) {
-				document.getElementById('message').textContent = 'Congratulations! You guessed the word!';
-				endGame();
-			} else if (++guessCount >= parseInt(window.localStorage.getItem('numberOfGuesses') || '6')) {
-				document.getElementById('message').textContent = `Game Over! The word was "${targetWord}".`;
-				endGame();
-			}
-			currentGuess = '';
-		}
-
-		function endGame() {
-			document.getElementById('restartGame').style.display = 'block';
-			window.removeEventListener('keydown', handleKeyInput);
-		}
-		
-		function createKeyboard() {
-			const keyboards = document.getElementsByClassName('keyboard');
-			for(let i = 0; i < keyboards.length; i++) keyboards[i].innerHTML = '';
-			const keys = [
-				'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p',
-				'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l',
-				'enter', 'z', 'x', 'c', 'v', 'b', 'n', 'm', 'backspace'
-			];
-			
-			keys.forEach((key, index) => {
-				const keyButton = document.createElement('div');
-				keyButton.classList.add('key');
-				keyButton.textContent = key === 'backspace' ? '⌫' : key === 'enter' ? '⏎' : key;
-				if(key === 'enter') keyButton.style.fontSize = '36px';
-				keyButton.setAttribute('data-key', key);
-				keyButton.addEventListener('click', () => handleVirtualKey(key));
-				keyboards[index < 10 ? 0 : index < 19 ? 1 : 2].appendChild(keyButton);
+				}, i * stagger);
 			});
+
+			function finishReveal() {
+				revealing = false;
+				updateKeyboard();
+
+				if (guess === targetWord) {
+					endGame(true, row);
+				} else if (guessCount >= maxGuesses) {
+					endGame(false, row);
+				}
+			}
+		}
+
+		function drawConstellation(row) {
+			const ns = 'http://www.w3.org/2000/svg';
+			const svg = document.createElementNS(ns, 'svg');
+			svg.setAttribute('class', 'constellation');
+			const w = row.offsetWidth, h = row.offsetHeight;
+			svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+			const pts = [];
+			for (const tile of row.children) {
+				pts.push([tile.offsetLeft + tile.offsetWidth / 2, tile.offsetTop + tile.offsetHeight / 2]);
+			}
+			const line = document.createElementNS(ns, 'line');
+			line.setAttribute('x1', pts[0][0]); line.setAttribute('y1', pts[0][1]);
+			line.setAttribute('x2', pts[pts.length - 1][0]); line.setAttribute('y2', pts[pts.length - 1][1]);
+			svg.appendChild(line);
+			pts.forEach(([x, y], i) => {
+				const dot = document.createElementNS(ns, 'circle');
+				dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+				dot.setAttribute('r', 2.2);
+				dot.style.opacity = 0;
+				dot.style.animation = 'twinkle 2.4s ease-in-out ' + (0.25 * i) + 's infinite alternate';
+				svg.appendChild(dot);
+			});
+			row.appendChild(svg);
+			// draw the line in
+			const len = Math.hypot(pts[pts.length - 1][0] - pts[0][0], pts[pts.length - 1][1] - pts[0][1]);
+			line.style.strokeDasharray = len;
+			line.style.strokeDashoffset = len;
+			line.getBoundingClientRect();
+			line.style.transition = 'stroke-dashoffset 0.9s ease';
+			line.style.strokeDashoffset = 0;
+		}
+
+		function endGame(won, row) {
+			over = true;
+			const stats = store.get('stats', { played: 0, wins: 0, streak: 0, best: 0 });
+			stats.played++;
+			if (won) {
+				stats.wins++;
+				stats.streak++;
+				stats.best = Math.max(stats.best, stats.streak);
+				row.classList.add('win');
+				drawConstellation(row);
+			} else {
+				stats.streak = 0;
+				row.classList.add('lose');
+			}
+			store.set('stats', stats);
+			updateStreakChip();
+
+			setTimeout(() => showEndCard(won, stats), won ? 1100 : 700);
+		}
+
+		function showEndCard(won, stats) {
+			const card = $('endcard');
+			const winLines = ['Stellar.', 'Constellation found.', 'Orbit achieved.', 'Perfect trajectory.'];
+			const title = won ? winLines[Math.floor(Math.random() * winLines.length)] : 'Lost in space';
+			const wordTiles = [...targetWord].map((ch, i) => {
+				const cls = won ? 'r-correct' : '';
+				return '<div class="mini ' + cls + '" style="--i:' + i + '; background: var(--c-correct); color: var(--ink-correct);">' + ch + '</div>';
+			}).join('');
+			const winPct = stats.played ? Math.round(stats.wins / stats.played * 100) : 0;
+			card.innerHTML =
+				'<h2>' + title + '</h2>' +
+				(won ? '' : '<p style="font-size:13px;color:var(--text-dim);margin-top:2px;">The word drifted away</p>') +
+				'<div class="word-row">' + wordTiles + '</div>' +
+				'<div class="end-stats">' +
+					'<div class="stat"><b>' + stats.played + '</b><span>Played</span></div>' +
+					'<div class="stat"><b>' + winPct + '%</b><span>Wins</span></div>' +
+					'<div class="stat"><b>' + stats.streak + '</b><span>Streak</span></div>' +
+					'<div class="stat"><b>' + stats.best + '</b><span>Best</span></div>' +
+				'</div>' +
+				'<button class="play-again" id="playAgain">Play again</button>';
+			card.querySelector('#playAgain').addEventListener('click', startGame);
+			card.classList.add('show');
+			$('overlay').classList.add('show');
+		}
+
+		function updateStreakChip() {
+			const stats = store.get('stats', { streak: 0 });
+			const chip = $('streakChip');
+			if (stats.streak > 0) {
+				chip.textContent = '\u2605 ' + stats.streak + ' streak';
+				chip.classList.add('show');
+			} else {
+				chip.classList.remove('show');
+			}
+		}
+
+		/* ---------- keyboard ---------- */
+		function buildKeyboard() {
+			const rows = [
+				['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+				['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
+				['enter', 'z', 'x', 'c', 'v', 'b', 'n', 'm', 'backspace']
+			];
+			const kb = $('kb');
+			kb.innerHTML = '';
+			for (const rowKeys of rows) {
+				const rowEl = document.createElement('div');
+				rowEl.className = 'krow';
+				for (const key of rowKeys) {
+					const btn = document.createElement('div');
+					btn.className = 'key' + (key.length > 1 ? ' wide' : '');
+					btn.textContent = key === 'backspace' ? '\u232B' : key === 'enter' ? 'ENTER' : key;
+					btn.dataset.key = key;
+					btn.addEventListener('click', () => handleKey(key));
+					rowEl.appendChild(btn);
+				}
+				kb.appendChild(rowEl);
+			}
 		}
 
 		function updateKeyboard() {
-			const keys = document.querySelectorAll('.key');
-			keys.forEach((keyElement) => {
-				const key = keyElement.getAttribute('data-key');
-				if (key.length === 1) {
-					keyElement.classList.add(targetWord.includes(key) ? ((targetWord.indexOf(key) === currentGuess.indexOf(key)) ? 'correct' : 'partial') : 'wrong');
+			const counts = {};
+			for (const ch of targetWord) counts[ch] = (counts[ch] || 0) + 1;
+			// tally state per key across all revealed rows
+			const state = {};
+			for (const row of $('board').children) {
+				for (const tile of row.children) {
+					const ltr = tile.firstChild.textContent;
+					if (!ltr) continue;
+					const cls = tile.classList.contains('r-correct') ? 'correct'
+						: tile.classList.contains('r-partial') ? 'partial'
+						: tile.classList.contains('r-wrong') ? 'wrong' : null;
+					if (!cls) continue;
+					if (cls === 'correct') state[ltr] = 'correct';
+					else if (cls === 'partial' && state[ltr] !== 'correct') state[ltr] = 'partial';
+					else if (cls === 'wrong' && !state[ltr]) state[ltr] = 'wrong';
 				}
-			});
-		}
-
-		function handleVirtualKey(key) {
-			if (guessCount >= parseInt(window.localStorage.getItem('numberOfGuesses') || '6')) return;
-
-			if (key === 'enter') {
-				if (currentGuess.length === targetWord.length) {
-					checkGuess();
-				}
-			} else if (key === 'backspace') {
-				if (currentGuess.length > 0) {
-					currentGuess = currentGuess.slice(0, -1);
-					updateBoard();
-				}
-			} else if (key >= 'a' && key <= 'z' && currentGuess.length < targetWord.length) {
-				currentGuess += key;
-				updateBoard();
+			}
+			for (const keyEl of document.querySelectorAll('.key[data-key]')) {
+				const k = keyEl.dataset.key;
+				keyEl.classList.remove('k-correct', 'k-partial', 'k-wrong');
+				if (state[k]) keyEl.classList.add('k-' + state[k]);
 			}
 		}
-		startGame();
+
+		function handleKey(key) {
+			if (over) return;
+			if (revealing && key === 'enter') return; // letters may still be typed during a reveal
+			if ($('settingsModal').classList.contains('show')) return;
+			if (key === 'enter') {
+				submitGuess();
+			} else if (key === 'backspace') {
+				currentGuess = currentGuess.slice(0, -1);
+				updateRow();
+			} else if (key.length === 1 && key >= 'a' && key <= 'z' && currentGuess.length < wordLength) {
+				currentGuess += key;
+				updateRow();
+			}
+		}
+
+		window.addEventListener('keydown', (e) => {
+			if ($('settingsModal').classList.contains('show')) {
+				if (e.key === 'Escape') {
+					if (cpicker.classList.contains('show')) closePicker();
+					else closeSettings();
+				}
+				return;
+			}
+			if ($('endcard').classList.contains('show')) {
+				if (e.key === 'Enter') startGame();
+				return;
+			}
+			const k = e.key.toLowerCase();
+			if (k === 'enter') handleKey('enter');
+			else if (k === 'backspace') handleKey('backspace');
+			else if (k.length === 1 && k >= 'a' && k <= 'z') handleKey(k);
+		});
+
+		window.addEventListener('resize', () => {
+			layoutBoard();
+		});
+
+		/* ---------- settings ---------- */
+		function openSettings() {
+			$('overlay').classList.add('show');
+			$('settingsModal').classList.add('show');
+		}
+
+		function closeSettings() {
+			closePicker();
+			$('overlay').classList.remove('show');
+			$('settingsModal').classList.remove('show');
+		}
+
+		$('settingsBtn').addEventListener('click', openSettings);
+		$('newGameBtn').addEventListener('click', startGame);
+		$('overlay').addEventListener('click', closeSettings);
+
+		function wireSeg(id, onChange) {
+			for (const btn of $(id).children) {
+				btn.addEventListener('click', () => onChange(btn.dataset.v));
+			}
+		}
+
+		wireSeg('themeSeg', (v) => {
+			theme = v;
+			store.set('theme', v);
+			applyTheme();
+		});
+
+		wireSeg('lengthSeg', (v) => {
+			wordLength = parseInt(v);
+			store.set('length', wordLength);
+			for (const b of $('lengthSeg').children) b.classList.toggle('on', +b.dataset.v === wordLength);
+			startGame();
+		});
+
+		wireSeg('guessSeg', (v) => {
+			maxGuesses = parseInt(v);
+			store.set('guesses', maxGuesses);
+			for (const b of $('guessSeg').children) b.classList.toggle('on', +b.dataset.v === maxGuesses);
+			startGame();
+		});
+
+		/* ---------- custom color picker ---------- */
+		const PRESET_COLORS = ['#00dbde', '#fbbf24', '#4ade80', '#facc15', '#ff5fa2', '#818cf8', '#e0a63c', '#2b3350'];
+		let editingColor = null;
+		let hsv = { h: 0, s: 0, v: 0 };
+
+		function hexToHsv(hex) {
+			const n = parseInt(hex.slice(1), 16);
+			const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+			const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+			let h = 0;
+			if (d !== 0) {
+				if (max === r) h = ((g - b) / d) % 6;
+				else if (max === g) h = (b - r) / d + 2;
+				else h = (r - g) / d + 4;
+				h *= 60;
+				if (h < 0) h += 360;
+			}
+			return { h, s: max === 0 ? 0 : d / max, v: max };
+		}
+
+		function hsvToHex(h, s, v) {
+			const c = v * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c;
+			let rgb;
+			if (h < 60) rgb = [c, x, 0];
+			else if (h < 120) rgb = [x, c, 0];
+			else if (h < 180) rgb = [0, c, x];
+			else if (h < 240) rgb = [0, x, c];
+			else if (h < 300) rgb = [x, 0, c];
+			else rgb = [c, 0, x];
+			const to = (n) => Math.round((n + m) * 255).toString(16).padStart(2, '0');
+			return '#' + to(rgb[0]) + to(rgb[1]) + to(rgb[2]);
+		}
+
+		function setColor(name, hex) {
+			customColors = customColors || { ...THEMES[theme] };
+			customColors[name] = hex;
+			store.set('colors', customColors);
+			applyColors();
+		}
+
+		function refreshPicker() {
+			const hex = hsvToHex(hsv.h, hsv.s, hsv.v);
+			$('cpadFill').style.background = 'hsl(' + Math.round(hsv.h) + ', 100%, 50%)';
+			$('cpadCursor').style.left = (hsv.s * 100) + '%';
+			$('cpadCursor').style.top = ((1 - hsv.v) * 100) + '%';
+			$('chueCursor').style.left = (hsv.h / 360 * 100) + '%';
+			$('cprev').style.background = hex;
+			$('chex').value = hex.slice(1);
+			setColor(editingColor, hex);
+		}
+
+		function closePicker() {
+			cpicker.classList.remove('show');
+			editingColor = null;
+		}
+
+		function openPicker(target, anchor) {
+			editingColor = target;
+			hsv = hexToHsv(colors()[target]);
+			cpicker.classList.add('show');
+			const r = anchor.getBoundingClientRect();
+			let x = Math.min(Math.max(8, r.left + r.width / 2 - cpicker.offsetWidth / 2), window.innerWidth - cpicker.offsetWidth - 8);
+			cpicker.style.left = x + 'px';
+			let y = r.bottom + 10;
+			if (y + cpicker.offsetHeight > window.innerHeight - 8) y = Math.max(8, r.top - cpicker.offsetHeight - 10);
+			cpicker.style.top = y + 'px';
+			refreshPicker();
+		}
+
+		const cpicker = $('cpicker');
+
+		for (const btn of document.querySelectorAll('.swatch-btn')) {
+			btn.addEventListener('click', () => openPicker(btn.dataset.target, btn));
+		}
+
+		for (const p of PRESET_COLORS) {
+			const b = document.createElement('button');
+			b.style.background = p;
+			b.setAttribute('aria-label', 'Preset ' + p);
+			b.addEventListener('click', () => {
+				hsv = hexToHsv(p);
+				refreshPicker();
+			});
+			$('cpresets').appendChild(b);
+		}
+
+		function dragPad(e) {
+			const rect = $('cpad').getBoundingClientRect();
+			hsv.s = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+			hsv.v = 1 - Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+			refreshPicker();
+		}
+
+		$('cpad').addEventListener('pointerdown', (e) => {
+			try { $('cpad').setPointerCapture(e.pointerId); } catch (err) {}
+			dragPad(e);
+		});
+		$('cpad').addEventListener('pointermove', (e) => { if (e.buttons) dragPad(e); });
+
+		function dragHue(e) {
+			const rect = $('chue').getBoundingClientRect();
+			hsv.h = Math.min(359.9, Math.max(0, (e.clientX - rect.left) / rect.width * 360));
+			refreshPicker();
+		}
+
+		$('chue').addEventListener('pointerdown', (e) => {
+			try { $('chue').setPointerCapture(e.pointerId); } catch (err) {}
+			dragHue(e);
+		});
+		$('chue').addEventListener('pointermove', (e) => { if (e.buttons) dragHue(e); });
+
+		$('chex').addEventListener('input', (e) => {
+			const v = e.target.value.replace('#', '');
+			if (/^[0-9a-fA-F]{6}$/.test(v)) {
+				hsv = hexToHsv('#' + v);
+				refreshPicker();
+			}
+		});
+
+		document.addEventListener('pointerdown', (e) => {
+			if (cpicker.classList.contains('show') && !cpicker.contains(e.target) && !e.target.closest('.swatch-btn')) {
+				closePicker();
+			}
+		});
+
+		$('resetColors').addEventListener('click', () => {
+			customColors = null;
+			store.set('colors', null);
+			applyColors();
+			closePicker();
+			toast('Colors reset to theme default');
+		});
+
+		/* ---------- init ---------- */
+		function init() {
+			applyTheme();
+			for (const b of $('lengthSeg').children) b.classList.toggle('on', +b.dataset.v === wordLength);
+			for (const b of $('guessSeg').children) b.classList.toggle('on', +b.dataset.v === maxGuesses);
+			startGame();
+		}
+
+		init();
 	</script>
 </body>
 </html>
