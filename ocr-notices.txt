@@ -1,0 +1,28 @@
+Image to Text — open source notices
+
+This tool uses Tesseract.js 6.0.1 (https://github.com/naptha/tesseract.js),
+Tesseract.js-core 6.0.0 (https://github.com/naptha/tesseract.js-core), and
+Tesseract language data (https://github.com/tesseract-ocr/tessdata).
+These projects are distributed under the Apache License, Version 2.0.
+The OCR dependencies are downloaded from their public distribution hosts.
+The offline HTML download embeds those distributions without modifying the
+recognition engine. A worker wrapper redirects language reads to embedded data.
+
+License: https://www.apache.org/licenses/LICENSE-2.0
+
+Copyright and license notices in the bundled distributions remain applicable.
+Tesseract.js: Copyright (c) 2016 Jeroen van der Velden and contributors.
+Tesseract OCR: Copyright 1985-1995 Hewlett-Packard Company;
+Copyright 2005-2008 Google Inc.; subsequent contributors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
