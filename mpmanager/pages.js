@@ -27,10 +27,11 @@ const MP_PAGES = {
 								<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
 							</div>
 							<h3>Network</h3>
-							<p>Work with remote storage as if it were a local folder. Connections are saved as profiles and can be pinned to the sidebar.</p>
+							<p>Browse remote storage in either pane. Save connections as profiles and pin them to the sidebar.</p>
 							<ul class="feature-list">
 								<li>FTP server with FTPS (explicit and implicit TLS)</li>
-								<li>FTP, WebDAV and SMB clients in one dialog</li>
+								<li>FTP, SFTP, WebDAV and SMB clients in one dialog</li>
+								<li>SFTP server with password authentication</li>
 								<li>SMB server discovery on the local network</li>
 								<li>Copy and move between local and network panes</li>
 							</ul>
@@ -47,6 +48,7 @@ const MP_PAGES = {
 								<li>Image viewer with swipe navigation</li>
 								<li>Image editor: crop, rotate, flip, resize, batch operations</li>
 								<li>EXIF editing including date taken and modified time</li>
+								<li>Full-screen PDF viewer, SVG and SVGZ images, and native Lottie previews</li>
 							</ul>
 							<a href="${u('media')}">Read more</a>
 						</div>
@@ -55,10 +57,12 @@ const MP_PAGES = {
 								<svg viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
 							</div>
 							<h3>APK Tools</h3>
-							<p>The most distinctive part of MP Manager: everything from installing and inspecting an APK to signing, decompiling, dex editing, patching and dumping it.</p>
+							<p>Install, inspect, sign, decompile, edit, patch, and dump APK files.</p>
 							<ul class="feature-list">
 								<li>Install, sign and merge split APKs (AntiSplit)</li>
 								<li>Dex editor, ARSC editor and manifest quick edit</li>
+								<li>Privacy audit, APK protection checks, JADX, and multi-DEX browser</li>
+								<li>AAPT2 APK optimization profiles</li>
 								<li>LSPatch integrated mode for Xposed modules</li>
 								<li>IL2CPP dumper, Jiagu unpacker and native library patcher</li>
 								<li>APK data multiplexing to shrink patched outputs</li>
@@ -70,9 +74,10 @@ const MP_PAGES = {
 								<svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
 							</div>
 							<h3>Editors</h3>
-							<p>Full featured text and hex editors with syntax highlighting, plus comparison tools for text files, archives, resources and dex.</p>
+							<p>Text, hex, and comparison tools for code, resources, archives, and DEX files.</p>
 							<ul class="feature-list">
 								<li>Text editor with syntax highlighting and AXML decoding</li>
+								<li>Custom syntax import, JSON translation, and code formatting</li>
 								<li>Hex editor with data type search and multiple encodings</li>
 								<li>Compare text, ZIP/APK, resources.arsc and dex files</li>
 								<li>Export and import dex comparison results (.mtcr)</li>
@@ -84,12 +89,13 @@ const MP_PAGES = {
 								<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg>
 							</div>
 							<h3>Tools</h3>
-							<p>A collection of system, media and developer utilities built into the app, from a partition dumper to a SQLite editor.</p>
+							<p>Use system, media, and developer tools inside the app.</p>
 							<ul class="feature-list">
 								<li>Command Shell, Smart App Ops, SetEdit</li>
 								<li>SQLite viewer and editor, Partition dumper, Boot image tools</li>
-								<li>System image mounting, ELF inspector, OTA payload inspector</li>
-								<li>Logcat reader, OCR, Free Style collage studio</li>
+								<li>System image mounting, ARM64 disassembler, OTA payload inspector</li>
+								<li>File Crypto, Web Preview Studio, Logcat reader, and OCR</li>
+								<li>Theme editor, Tasks panel, and customizable bottom bar</li>
 								<li>Plugins and downloadable tool packs</li>
 							</ul>
 							<a href="${u('tools')}">Read more</a>
@@ -110,8 +116,8 @@ const MP_PAGES = {
 						</div>
 					</div>
 					<section id="whats-new" class="doc-section" style="margin-top: 34px;">
-						<h3>What's new in 1.1.2</h3>
-						<p>The latest release adds a recycle bin, a partition dumper, SetEdit, a SQLite viewer and editor, boot image and ELF tools, WebDAV and SMB support, Zstandard and RAR archives, Frida hooking, an MCP server, Turkish and Vietnamese translations, and much more. See the full <a href="${u('changelog')}">changelog</a>.</p>
+						<h3>What's planned for 1.1.4</h3>
+						<p>The planned update adds Privacy Audit, SFTP, Web Preview Studio, File Crypto, a full-screen PDF viewer, an ARM64 disassembler, and new editor and theme tools. It also improves file access, DEX comparison, performance, and Android 15 installer support. See the <a href="${u('changelog')}">changelog</a>.</p>
 					</section>
 					<section id="roadmap" class="doc-section">
 						<h3>Roadmap</h3>
@@ -266,7 +272,8 @@ const MP_PAGES = {
 								<ul class="feature-list">
 									<li>Formats: ZIP, APK, RAR, Zstandard (.zst), plus EPUB, DOCX, CBZ, JAR, AAR, PAK and other zip based containers</li>
 									<li>MIUI and Android backup (.bak) archives recognized and handled by original extension</li>
-									<li>Password protected ZIP extraction with a prompt</li>
+									<li>Browse archive and APK payload entries without extracting. Copy selected entries out.</li>
+									<li>Cached password prompt for protected ZIP files</li>
 									<li>Create archives from multiple files and folders</li>
 									<li>Rename, sign and backup entries inside APKs</li>
 								</ul>
@@ -358,10 +365,11 @@ const MP_PAGES = {
 									<li>System, light, dark and black themes with Material You dynamic colors and accent color</li>
 									<li>Custom fonts for the app and dialogs, adjustable list size, date and time format</li>
 									<li>Per-pane startup folders, haptic feedback settings</li>
-									<li>Customizable long press file menu, drag to reorder, bottom sheet or two columns</li>
+									<li>Customizable long-press file menu and bottom bar with buttons and shortcuts</li>
+									<li>Create, import, export, and duplicate themes. Set runtime accent colors and 3D icons.</li>
 									<li>Reorder sidebar sections and tools</li>
 									<li>Export and import settings</li>
-									<li>Languages: English, Russian, Simplified Chinese, Spanish, Indonesian, Arabic, Persian, Thai, Turkish and Vietnamese</li>
+									<li>Languages: English, Russian, Simplified Chinese, Spanish, Indonesian, Arabic, Persian, Thai, Turkish, Vietnamese, German, French, Hindi, Italian, Japanese, Korean, and Portuguese</li>
 								</ul>
 								<div class="feature-screens">
 									<img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/sidebar.png" alt="Sidebar with storage info">
@@ -379,7 +387,7 @@ const MP_PAGES = {
 		html: (u) => `
 					<div class="doc-header">
 						<h2>Network</h2>
-						<p class="doc-intro">Open Network connections from the sidebar: one Material tabbed dialog contains FTP, WebDAV and SMB. Connections are saved as profiles, encrypted with the Android Keystore, and can be pinned to the sidebar Storage section. Remote folders browse in either pane with the same navigation controls as local files.</p>
+						<p class="doc-intro">Open Network connections from the sidebar to use FTP, SFTP, WebDAV, and SMB. Saved profiles use Android Keystore encryption and can be pinned to the Storage section. Browse remote folders in either pane.</p>
 					</div>
 					<section class="doc-section">
 						<div class="feature-grid">
@@ -415,6 +423,18 @@ const MP_PAGES = {
 								<div class="feature-screens">
 									<img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/ftpc.png" alt="FTP client dialog">
 								</div>
+							</div>
+							<div class="feature-card">
+								<div class="feature-icon">
+									<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+								</div>
+								<h3>SFTP client and server</h3>
+								<p>Connect to SFTP servers with a password or a private key. Set an optional host-key fingerprint to check the server identity.</p>
+								<ul class="feature-list">
+									<li>The client can save profiles and pin them to the sidebar.</li>
+									<li>The server uses password authentication and shares a selected folder.</li>
+									<li>Read the <a href="https://github.com/AbdurazaaqMohammed/MP-Manager/blob/main/docs/SFTP.md">SFTP guide</a> for setup and security details.</li>
+								</ul>
 							</div>
 							<div class="feature-card">
 								<div class="feature-icon">
@@ -467,7 +487,7 @@ const MP_PAGES = {
 		html: (u) => `
 					<div class="doc-header">
 						<h2>Media</h2>
-						<p class="doc-intro">Audio, video and images open inside MP Manager, so previewing a file does not mean switching apps. Media operations respect the recycle bin and .bak backup settings.</p>
+						<p class="doc-intro">Audio, video, images, and PDF files open inside MP Manager. The app can preview SVG, SVGZ, and Lottie files. Media operations respect recycle-bin and backup settings.</p>
 					</div>
 					<section class="doc-section">
 						<div class="feature-grid">
@@ -492,7 +512,7 @@ const MP_PAGES = {
 								<p>Open images and swipe between pictures in the directory. EXIF metadata is shown for supported files, and images can be deleted or shared from the viewer.</p>
 								<ul class="feature-list">
 									<li>EXIF metadata shown and editable, including date taken</li>
-									<li>WhatsApp animated (Lottie) stickers detected and previewed</li>
+									<li>Preview WhatsApp animated stickers with native Lottie support.</li>
 									<li>MediaStore is rescanned automatically after metadata edits</li>
 								</ul>
 							</div>
@@ -514,13 +534,12 @@ const MP_PAGES = {
 								<div class="feature-icon">
 									<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
 								</div>
-								<h3>Free Style collage studio</h3>
-								<p>A free form canvas for combining photos into a collage or design.</p>
+								<h3>PDF and vector preview</h3>
+								<p>Read PDF files in a full-screen viewer. Preview SVG and SVGZ images in the app.</p>
 								<ul class="feature-list">
-									<li>Gallery picker with transformation handles</li>
-									<li>Snapping guides and edge-to-edge alignment</li>
-									<li>Auto-crop of the canvas to content bounds</li>
-									<li>Built-in crop tool</li>
+									<li>Move between PDF pages and zoom with pinch gestures.</li>
+									<li>Use dark-mode inversion and eye-comfort mode.</li>
+									<li>Preview native Lottie animations.</li>
 								</ul>
 							</div>
 						</div>
@@ -574,6 +593,30 @@ const MP_PAGES = {
 									<img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/extract1.png" alt="App info">
 									<img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/extract2.png" alt="Extraction options">
 								</div>
+							</div>
+						</div>
+					</section>
+					<section class="doc-section">
+						<h3>Privacy and protection checks</h3>
+						<div class="feature-grid">
+							<div class="feature-card">
+								<div class="feature-icon">
+									<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+								</div>
+								<h3>Privacy and Invasiveness Audit</h3>
+								<p>Scan APKs for tracking, hardware fingerprinting, surveillance probes, and log leaks.</p>
+								<ul class="feature-list">
+									<li>Choose Standard or Aggressive scan mode.</li>
+									<li>Review scores and findings before you change an APK.</li>
+									<li>Sanitize multi-DEX APKs and disable selected AI and WorkManager components.</li>
+								</ul>
+							</div>
+							<div class="feature-card">
+								<div class="feature-icon">
+									<svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+								</div>
+								<h3>APK protection checks</h3>
+								<p>Check an APK for protection before you start an AntiSplit operation.</p>
 							</div>
 						</div>
 					</section>
@@ -636,6 +679,7 @@ const MP_PAGES = {
 								<p>Optimize APKs by removing chosen files, with an editable default list of common tracker and metadata files. Clone an <a href="https://github.com/developer-krushna/ApkCloner">APK</a> with a new package name.</p>
 								<ul class="feature-list">
 									<li>Deep optimize mode for stronger reduction</li>
+									<li>Use AAPT2 profiles to select screen densities, languages, ABIs, and SDK targets.</li>
 									<li>APK data multiplexing (see below) can shrink the result further</li>
 								</ul>
 								<div class="feature-screens">
@@ -684,6 +728,13 @@ const MP_PAGES = {
 									<img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/multidex.png" alt="Dex selection">
 									<img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/dexe.png" alt="Dex Editor">
 								</div>
+							</div>
+							<div class="feature-card">
+								<div class="feature-icon">
+									<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+								</div>
+								<h3>Java decompilation and DEX browser</h3>
+								<p>Decompile Java code with JADX. Browse multiple DEX files and trace a reference to its method.</p>
 							</div>
 							<div class="feature-card">
 								<div class="feature-icon">
@@ -801,6 +852,8 @@ const MP_PAGES = {
 								<p>A full text editor based on <a href="https://github.com/Rosemoe/sora-editor">Sora Editor</a> with a customizable bottom bar. Multiple files can be open at once in tabs.</p>
 								<ul class="feature-list">
 									<li>Syntax highlighting with TextMate scopes for many programming and config file types</li>
+									<li>Import and export custom <code>.mtsx</code> and <code>.tmLanguage.json</code> syntax definitions.</li>
+									<li>Use JSON translation mode, structured formatting, indent guides, and hanging indent.</li>
 									<li>Regex find and replace with previous/next navigation</li>
 									<li>Jump to line, line actions (duplicate, delete, case conversion), comment toggling, word wrap, read only mode</li>
 									<li>Method and field list; click, long press and extra button actions are configurable</li>
@@ -836,10 +889,11 @@ const MP_PAGES = {
 								<h3>Compare tools</h3>
 								<p>Compare two text files, two ZIP/APK files, two resources.arsc files, two dex files, or two folders. Select one item in each pane and the matching compare option appears in the file menu.</p>
 								<ul class="feature-list">
-									<li>Dex comparison summarizes added, removed and changed classes</li>
+									<li>DEX comparison summarizes added, removed, and changed classes. It supports word wrap, synchronized scrolling, and saved view modes.</li>
 									<li>Ignore debug information, compilation optimizations, register counts and nop instructions</li>
-									<li>Side by side or unified diff view with navigation between differences</li>
+									<li>Compare text with a minimap, split anchors, inline highlights, or a unified diff.</li>
 									<li>Export and import dex comparison results in MT-compatible .mtcr format</li>
+									<li>Open <code>.mtcr</code> and <code>.dexdiff</code> files in Compare DEX.</li>
 									<li>Folder comparison in the right drawer</li>
 								</ul>
 								<div class="feature-screens">
@@ -930,11 +984,11 @@ const MP_PAGES = {
 								<div class="feature-icon">
 									<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
 								</div>
-								<h3>ELF inspector</h3>
-								<p>Inspect native .so and ELF files: sections, segments, symbols and strings, with readable code decompilation and export.</p>
+								<h3>ARM64 disassembler</h3>
+								<p>Inspect ELF files with Strings, Hex View, and ELF Tree tabs. Disassemble ARM64 instructions and demangle C++ symbols.</p>
 								<ul class="feature-list">
-									<li>Click to open entries in the hex editor</li>
-									<li>Long-press export to Download</li>
+									<li>Patch binary data and export hashes.</li>
+									<li>Use AES, DES, and 3DES cryptography tools.</li>
 								</ul>
 							</div>
 							<div class="feature-card">
@@ -1044,6 +1098,44 @@ const MP_PAGES = {
 									<img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/cmdhp.png" alt="Profile creation">
 									<img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/cmdh.png" alt="Generated command">
 								</div>
+							</div>
+						</div>
+					</section>
+					<section class="doc-section">
+						<h3>Developer and file tools</h3>
+						<div class="feature-grid">
+							<div class="feature-card">
+								<div class="feature-icon">
+									<svg viewBox="0 0 24 24"><path d="M3 4h18v16H3z"/><path d="M3 8h18M7 6h.01M10 6h.01"/></svg>
+								</div>
+								<h3>Web Preview Studio</h3>
+								<p>Find HTML, CSS, and JavaScript projects and preview them inside the app.</p>
+								<ul class="feature-list">
+									<li>Reload the preview as files change.</li>
+									<li>Use the JavaScript console, responsive inspector, viewport profiles, and Eruda tools.</li>
+									<li>Save projects in the preview library.</li>
+								</ul>
+							</div>
+							<div class="feature-card">
+								<div class="feature-icon">
+									<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+								</div>
+								<h3>File Crypto and Decryption</h3>
+								<p>Inspect a file to identify its encoding, compression, or encryption. Preview content, decrypt batches, and export reports.</p>
+							</div>
+							<div class="feature-card">
+								<div class="feature-icon">
+									<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+								</div>
+								<h3>Theme editor and theme packs</h3>
+								<p>Create, import, export, and duplicate themes. Install data-only theme APKs and choose runtime accent colors.</p>
+							</div>
+							<div class="feature-card">
+								<div class="feature-icon">
+									<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+								</div>
+								<h3>Tasks panel</h3>
+								<p>Review background file operations in the right sidebar.</p>
 							</div>
 						</div>
 					</section>
@@ -1178,6 +1270,49 @@ const MP_PAGES = {
 					<div class="doc-header">
 						<h2>Changelog</h2>
 						<p class="doc-intro">Releases are published on <a href="https://github.com/AbdurazaaqMohammed/MP-Manager/releases">GitHub Releases</a>. Older release notes are available there.</p>
+					</div>
+					<div class="changelog-entry">
+						<h3>Unreleased (planned version 1.1.4)</h3>
+						<div class="changelog-date"><a href="https://github.com/AbdurazaaqMohammed/MP-Manager/compare/1.1.2...main">Full diff since 1.1.2 on GitHub</a></div>
+						<h4>Added</h4>
+						<ul>
+							<li>Add an APK Privacy and Invasiveness Audit. Choose Standard or Aggressive mode. Scan for tracking, hardware fingerprinting, surveillance probes, and log leaks.</li>
+							<li>Add an SFTP client and server. The client supports password or private-key authentication and optional host-key checks. The server uses password authentication.</li>
+							<li>Add an ARM64 disassembler with Strings, Hex View, and ELF Tree tabs, C++ demangling, binary patching, cryptography tools, and hash export.</li>
+							<li>Add Web Preview Studio for HTML, CSS, and JavaScript projects. It includes live reload, a console, responsive inspection, viewport profiles, and Eruda tools.</li>
+							<li>Add a full-screen PDF viewer with page navigation, pinch zoom, dark-mode inversion, and eye-comfort mode.</li>
+							<li>Add File Crypto and Decryption tools. Detect encoding, compression, and encryption. Preview files, decrypt batches, and export reports.</li>
+							<li>Add JADX Java decompilation, a multi-DEX browser, and a Trace to method action.</li>
+							<li>Add AAPT2 optimization profiles and options for device density, language, ABI, and SDK targets.</li>
+							<li>Add JSON translation mode, structured code formatting, custom syntax import and export, indent guides, and new syntax scopes.</li>
+							<li>Add a customizable bottom bar, an in-app theme editor, theme packs, runtime accent presets, and a 3D icon setting.</li>
+							<li>Add plugin hooks, consented metadata events, a standalone plugin SDK, and sample plugin and theme projects.</li>
+								<li>Add zero-extract browsing and selective copy for archive and APK payload entries. Add cached ZIP password prompts, DocumentsProvider actions, and picker path memory.</li>
+								<li>Add file tasks in the right sidebar, APK protection warnings, SVG/SVGZ rendering, and native Lottie previews.</li>
+								<li>Add hook snippet generators, new overlay injector modes, string decryption, ABI pruning, Dex Anti Confuse, and MT JSON symbol import.</li>
+							<li>Add German, French, Hindi, Italian, Japanese, Korean, and Portuguese translations.</li>
+						</ul>
+						<h4>Changed</h4>
+						<ul>
+							<li>Update dialogs, buttons, inputs, breadcrumbs, and color tokens to Material 3.</li>
+							<li>Improve long-line editing, caches, background loading, Shizuku shell reuse, and root file operations.</li>
+							<li>Add interactive input, streamed output, and a stop button to Command Shell. Move Command Shell to Tools.</li>
+							<li>Handle Android 15 installer output that reports "Completed with warning".</li>
+							<li>Improve DEX comparison with word wrap, synchronized scrolling, and saved view modes. Improve text comparison with a minimap and inline highlights.</li>
+							<li>Replace the ELF inspector with the ARM64 disassembler.</li>
+						</ul>
+						<h4>Fixed</h4>
+						<ul>
+							<li>Fix ARSC editor crashes and save failures. Add separate save options for compiled AXML and plain XML.</li>
+							<li>Fix bottom bar opening, back-to-exit behavior, and recycle-bin operations for root and Shizuku users.</li>
+							<li>Fix DEX save, static-field defaults, debug information, and tab-state issues.</li>
+							<li>Fix SMB connections, root and Shizuku backend isolation, and Shizuku access to Android/data.</li>
+							<li>Fix garbled Chinese names in tar.gz archives, PDF rendering, zoom, and full-screen behavior.</li>
+						</ul>
+						<h4>Removed</h4>
+						<ul>
+							<li>Remove the Free Style collage studio and its supporting files.</li>
+						</ul>
 					</div>
 					<div class="changelog-entry">
 						<h3>1.1.2</h3>
