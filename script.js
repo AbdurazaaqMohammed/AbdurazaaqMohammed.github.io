@@ -72,17 +72,50 @@ document.addEventListener("DOMContentLoaded", () => {
 		}
 	}
 
+	let frame = 0;
+	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+	const existingThemes = document.querySelector('.tf-theme-bar, .tr-theme-bar');
+	if (!existingThemes) {
+		document.body.classList.add('site-themed');
+		const picker = document.createElement('label');
+		picker.className = 'site-theme-picker';
+		picker.textContent = 'Appearance ';
+		const select = document.createElement('select');
+		select.setAttribute('aria-label', 'Appearance');
+		for (const name of ['stars', 'light', 'dark']) {
+			const option = document.createElement('option'); option.value = name; option.textContent = name[0].toUpperCase() + name.slice(1); select.append(option);
+		}
+		const apply = value => { document.body.dataset.siteTheme = value; select.value = value; syncStars(); };
+		let saved; try { saved = localStorage.getItem('site-theme'); } catch {}
+		picker.append(select); document.body.append(picker);
+		select.addEventListener('change', () => { apply(select.value); try { localStorage.setItem('site-theme', select.value); } catch {} });
+		document.body.dataset.siteTheme = ['light', 'dark'].includes(saved) ? saved : 'stars';
+		select.value = document.body.dataset.siteTheme;
+	}
+	function starsEnabled() {
+		return !document.hidden && getComputedStyle(canvas).display !== 'none';
+	}
 	function animate() {
+		frame = 0;
+		if (!starsEnabled()) return;
 		ctx.clearRect(0, 0, canvas.width, canvas.height);
 		for (const star of stars) {
-			star.update();
+			if (!reducedMotion.matches) star.update();
 			star.draw();
 		}
 		drawConnections();
-		requestAnimationFrame(animate);
+		if (!reducedMotion.matches) frame = requestAnimationFrame(animate);
 	}
-
-	animate();
+	function syncStars() {
+		cancelAnimationFrame(frame); frame = 0;
+		if (starsEnabled()) animate();
+		else ctx.clearRect(0, 0, canvas.width, canvas.height);
+	}
+	new MutationObserver(syncStars).observe(document.body, { attributes: true, attributeFilter: ['class', 'data-site-theme'] });
+	new MutationObserver(syncStars).observe(canvas, { attributes: true, attributeFilter: ['style'] });
+	document.addEventListener('visibilitychange', syncStars);
+	reducedMotion.addEventListener('change', syncStars);
+	syncStars();
 
 	window.addEventListener('mousemove', (e) => {
 		mouse.x = e.clientX;

@@ -1,5 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap'); 
 
+.site-theme-picker { position: fixed; top: 12px; right: 16px; z-index: 1000; display: flex; gap: 8px; align-items: center; padding: 7px 10px; border: 1px solid #656581; border-radius: 8px; background: #15172d; color: #e0e6ed; font-size: 11px; }
+.site-theme-picker select { font: inherit; color: inherit; background: inherit; border: 0; padding: 4px; }
+body.site-themed[data-site-theme="light"] { color-scheme: light; background: #f5f5f2; color: #262936; }
+body.site-themed[data-site-theme="dark"] { color-scheme: dark; background: #151719; color: #e0e3e6; }
+body.site-themed:not([data-site-theme="stars"]) #canvas { display: none; }
+body.site-themed[data-site-theme="light"] :is(h1, h2, h3, h4, p, li, .subtitle, .project-description, .stat-label, .contact-label) { color: inherit; }
+body.site-themed[data-site-theme="light"] :is(a, .social-icon, .contact-value, .project-title) { color: #4940a0; }
+body.site-themed[data-site-theme="light"] :is(nav, .site-theme-picker, .project-card, .stat-card, .contact-card, .skill-card, .blog-card, .feature-card, .tool-card, .doc-card, .docs-sidebar, .docs-content, .code-block, pre) { background: #fff; color: #262936; border-color: #d7d8df; }
+body.site-themed[data-site-theme="dark"] :is(nav, .project-card, .stat-card, .contact-card, .skill-card, .blog-card, .feature-card, .docs-sidebar, .docs-content, pre) { background: #1e2124; }
+body.site-themed:not([data-site-theme="stars"]) .anim-button::before { animation: none; display: none; }
+body.site-themed[data-site-theme="light"] .anim-button::after { background: #eeedf5; }
+body.site-themed[data-site-theme="light"] :is(.nav-link, .badge, .tag, .project-tag) { color: #4940a0; }
+body.site-themed[data-site-theme="light"] :is(.hero-tagline, .doc-intro, .pager-label, .pager-title, .changelog-date, .feature-list li, .todo-item, .noscript-note, .docs-sidebar h2, .docs-sidebar li a, .screens-btn, .hero-badges .badge, .project-tech, .contact-item, .stat-number) { color: #393d4d; }
+body.site-themed[data-site-theme="light"] :is(.hero h2, .gradient-text) { background: none; -webkit-text-fill-color: #4940a0; }
+body.site-themed[data-site-theme="light"] :is(.screens-btn, .pager a, .todo-item, .blog-post, .contact-item) { background: #eeedf4; border-color: #d7d8df; }
+body.site-themed[data-site-theme="light"] :is(.badge.download, .docs-sidebar li a.active) { color: #fff; background: #5144a5; }
+
 html {
 	scroll-behavior: smooth;
 }
