@@ -579,10 +579,10 @@
 		const applyTheme = (idx) => {
 			document.body.className = THEMES[idx] + '-mode';
 			document.getElementById('canvas').style.display = THEMES[idx] === 'stars' ? 'block' : 'none';
-			themeBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+			for (let i = 0; i < themeBtns.length; i++) themeBtns[i].classList.toggle('active', i === idx);
 			try { localStorage.setItem('tf-theme', idx.toString()); } catch(e) {}
 		};
-		themeBtns.forEach(b => b.addEventListener('click', () => applyTheme(parseInt(b.dataset.theme))));
+		for (const b of themeBtns) b.addEventListener('click', () => applyTheme(parseInt(b.dataset.theme)));
 		try { const s = parseInt(localStorage.getItem('tf-theme')); if (!isNaN(s)) applyTheme(s); } catch(e) {}
 
 		const loadSettings = () => {
@@ -592,9 +592,9 @@
 				if (localStorage.getItem('tf-wrap') === '1') toggleWrap(true);
 				if (localStorage.getItem('tf-syntax')) document.getElementById('syntax-select').value = localStorage.getItem('tf-syntax');
 				const savedEncoding = localStorage.getItem('tf-encoding');
-				if (savedEncoding) { currentEncoding = savedEncoding; document.querySelectorAll('[data-encoding]').forEach(e => e.classList.toggle('active', e.dataset.encoding === savedEncoding)); }
+				if (savedEncoding) { currentEncoding = savedEncoding; for (const e of document.querySelectorAll('[data-encoding]')) e.classList.toggle('active', e.dataset.encoding === savedEncoding); }
 				const savedEOL = localStorage.getItem('tf-eol');
-				if (savedEOL) { currentEOL = savedEOL; document.querySelectorAll('[data-eol]').forEach(e => e.classList.toggle('active', e.dataset.eol === savedEOL)); }
+				if (savedEOL) { currentEOL = savedEOL; for (const e of document.querySelectorAll('[data-eol]')) e.classList.toggle('active', e.dataset.eol === savedEOL); }
 			} catch(e) {}
 		};
 		const saveSettings = () => {
@@ -622,16 +622,16 @@
 		document.getElementById('panel-close').addEventListener('click', () => togglePanel(false));
 		panelOverlay.addEventListener('click', () => togglePanel(false));
 
-		document.querySelectorAll('.tf-panel-tab').forEach(tab => {
+		for (const tab of document.querySelectorAll('.tf-panel-tab')) {
 			tab.addEventListener('click', () => {
-				document.querySelectorAll('.tf-panel-tab').forEach(t => t.classList.remove('active'));
-				document.querySelectorAll('.tf-panel-section').forEach(s => s.classList.remove('active'));
+				for (const t of document.querySelectorAll('.tf-panel-tab')) t.classList.remove('active');
+				for (const s of document.querySelectorAll('.tf-panel-section')) s.classList.remove('active');
 				tab.classList.add('active');
 				document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
 			});
-		});
+		}
 
-		document.querySelectorAll('.tf-panel-item[data-action]').forEach(item => {
+		for (const item of document.querySelectorAll('.tf-panel-item[data-action]')) {
 			item.addEventListener('click', () => {
 				const action = item.dataset.action;
 				const editActions = ['selectline','delline','dupline','selectall','cut','copy','paste','undo','redo'];
@@ -661,9 +661,9 @@
 				}
 				togglePanel(false);
 			});
-		});
+		}
 
-		document.querySelectorAll('.tf-panel-item[data-syntax]').forEach(item => {
+		for (const item of document.querySelectorAll('.tf-panel-item[data-syntax]')) {
 			item.addEventListener('click', () => {
 				currentSyntax = item.dataset.syntax;
 				document.getElementById('syntax-select').value = currentSyntax;
@@ -672,31 +672,31 @@
 				toast('Syntax: ' + (currentSyntax === 'none' ? 'None' : currentSyntax));
 				togglePanel(false);
 			});
-		});
+		}
 
-		document.querySelectorAll('.tf-panel-item[data-encoding]').forEach(item => {
+		for (const item of document.querySelectorAll('.tf-panel-item[data-encoding]')) {
 			item.addEventListener('click', () => {
 				currentEncoding = item.dataset.encoding;
-				document.querySelectorAll('[data-encoding]').forEach(e => e.classList.remove('active'));
+				for (const e of document.querySelectorAll('[data-encoding]')) e.classList.remove('active');
 				item.classList.add('active');
 				saveSettings();
 				toast('Encoding: ' + currentEncoding.toUpperCase());
 				togglePanel(false);
 			});
-		});
+		}
 
-		document.querySelectorAll('.tf-panel-item[data-eol]').forEach(item => {
+		for (const item of document.querySelectorAll('.tf-panel-item[data-eol]')) {
 			item.addEventListener('click', () => {
 				currentEOL = item.dataset.eol;
-				document.querySelectorAll('[data-eol]').forEach(e => e.classList.remove('active'));
+				for (const e of document.querySelectorAll('[data-eol]')) e.classList.remove('active');
 				item.classList.add('active');
 				saveSettings();
 				toast('Line endings: ' + (currentEOL === 'lf' ? 'LF' : currentEOL === 'crlf' ? 'CRLF' : 'CR'));
 				togglePanel(false);
 			});
-		});
+		}
 
-		document.querySelectorAll('.tf-panel-item[data-fontsize]').forEach(item => {
+		for (const item of document.querySelectorAll('.tf-panel-item[data-fontsize]')) {
 			item.addEventListener('click', () => {
 				const size = item.dataset.fontsize;
 				document.getElementById('editor').style.fontSize = size + 'px';
@@ -705,7 +705,7 @@
 				toast('Font size: ' + size + 'px');
 				togglePanel(false);
 			});
-		});
+		}
 
 		document.getElementById('set-wordwrap').addEventListener('click', () => {
 			wrapEnabled = !wrapEnabled;
@@ -762,14 +762,15 @@
 		function renderDocList() {
 			const list = document.getElementById('doc-list');
 			list.innerHTML = '';
-			documents.forEach((doc, i) => {
-			const item = document.createElement('div');
-			item.className = 'tf-panel-item' + (i === activeDocIndex ? ' active' : '');
-			item.draggable = true;
-			item.addEventListener('dragstart', (e) => {
-				e.dataTransfer.setData('text/tf-doc', doc.id);
-				e.dataTransfer.effectAllowed = 'copy';
-			});
+			for (let i = 0; i < documents.length; i++) {
+				const doc = documents[i];
+				const item = document.createElement('div');
+				item.className = 'tf-panel-item' + (i === activeDocIndex ? ' active' : '');
+				item.draggable = true;
+				item.addEventListener('dragstart', (e) => {
+					e.dataTransfer.setData('text/tf-doc', doc.id);
+					e.dataTransfer.effectAllowed = 'copy';
+				});
 				item.innerHTML = `<span class="tf-item-icon"><svg class="tf-ico" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M8 16h8v2H8zm0-4h8v2H8zm6-10H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg></span><input class="tf-filename-input" value="${escH(doc.name)}" spellcheck="false"><button class="tf-item-close" title="Close">×</button>`;
 				const nameInput = item.querySelector('.tf-filename-input');
 				nameInput.addEventListener('click', (e) => e.stopPropagation());
@@ -786,7 +787,7 @@
 					loadDocument(doc.id);
 				});
 				list.appendChild(item);
-			});
+			}
 		}
 
 		const editor = document.getElementById('editor');
@@ -935,7 +936,7 @@
 			if (idx === 0) compareLeftContent = text; else compareRightContent = text;
 		}
 
-		[compareLeftPanel, compareRightPanel].forEach((panel, idx) => {
+		for (const [idx, panel] of [compareLeftPanel, compareRightPanel].entries()) {
 			panel.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; panel.classList.add('drag-over'); });
 			panel.addEventListener('dragleave', () => { panel.classList.remove('drag-over'); });
 			panel.addEventListener('drop', (e) => {
@@ -955,9 +956,9 @@
 				};
 				reader.readAsText(file, currentEncoding);
 			});
-		});
+		}
 
-		['diff-left', 'diff-right'].forEach((id, idx) => {
+		for (const [idx, id] of ['diff-left', 'diff-right'].entries()) {
 			const el = document.getElementById(id);
 			el.addEventListener('input', () => {
 				const t = el.innerText;
@@ -970,7 +971,7 @@
 					other.scrollTop = el.scrollTop;
 				}
 			});
-		});
+		}
 
 		editor.addEventListener('keydown', (e) => {
 			if (e.key === 'Enter') {
@@ -1481,9 +1482,9 @@
 			if (e.key === 'Enter') { e.preventDefault(); replace(); }
 			if (e.key === 'Escape') { closeFindBar(); }
 		});
-		['opt-case','opt-regex','opt-word','opt-wrap'].forEach(id => {
+		for (const id of ['opt-case','opt-regex','opt-word','opt-wrap']) {
 			document.getElementById(id).addEventListener('change', findNext);
-		});
+		}
 
 		document.getElementById('find-next').addEventListener('click', findNext);
 		document.getElementById('find-prev').addEventListener('click', findPrev);
@@ -1653,12 +1654,12 @@
 		};
 		document.getElementById('goto-go').addEventListener('click', goToLine);
 		document.getElementById('goto-cancel').addEventListener('click', closeGoToModal);
-		['goto-line-input','goto-char-input'].forEach(id => {
+		for (const id of ['goto-line-input','goto-char-input']) {
 			document.getElementById(id).addEventListener('keydown', (e) => {
 				if (e.key === 'Enter') goToLine();
 				if (e.key === 'Escape') closeGoToModal();
 			});
-		});
+		}
 		document.getElementById('goto-modal').addEventListener('click', (e) => {
 			if (e.target === document.getElementById('goto-modal')) closeGoToModal();
 		});
@@ -1902,7 +1903,7 @@
 			}
 			let leftHTML = '', rightHTML = '';
 			let leftIdx = 0, rightIdx = 0, addCount = 0, removeCount = 0, changeCount = 0;
-			paired.forEach(d => {
+			for (const d of paired) {
 				if (d.type === 'equal') {
 					const num = leftIdx + 1;
 					leftHTML += diffRow('equal', num, d.line);
@@ -1927,7 +1928,7 @@
 					rightHTML += '<div class="tf-diff-line tf-diff-change"><span class="tf-diff-num">' + num + '</span><span class="tf-diff-content">' + inlineRightHTML(d.oldLine, d.newLine) + '</span></div>';
 					leftIdx++; rightIdx++;
 				}
-			});
+			}
 			const dl = document.getElementById('diff-left');
 			const dr = document.getElementById('diff-right');
 			dl.innerHTML = leftHTML; dl.contentEditable = 'false';
@@ -1977,7 +1978,7 @@
 			const result = [];
 			let oi = 0, ni = 0;
 			const oldSet = new Map();
-			oldLines.forEach((line, i) => { if (!oldSet.has(line)) oldSet.set(line, []); oldSet.get(line).push(i); });
+			for (let i = 0; i < oldLines.length; i++) { const line = oldLines[i]; if (!oldSet.has(line)) oldSet.set(line, []); oldSet.get(line).push(i); }
 			while (oi < oldLines.length && ni < newLines.length) {
 				if (oldLines[oi] === newLines[ni]) {
 					result.push({ type: 'equal', line: oldLines[oi] }); oi++; ni++;

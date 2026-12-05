@@ -74,7 +74,7 @@
 		})
 		.then(posts => {
 			const main = document.querySelector('main');
-			posts.forEach(post => {
+			for (const post of posts) {
 				const postElement = document.createElement('section');
 				postElement.style.position = 'relative';
 				postElement.innerHTML = `<h2>${post.title}</h2>`;
@@ -91,7 +91,7 @@
 					contentElement.style.display = post.isOpen ? 'block' : 'none';
 				});
 				main.appendChild(postElement);
-			});
+			}
 		})
 		.catch(error => console.error(error));
 	</script>

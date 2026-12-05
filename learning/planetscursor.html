@@ -90,7 +90,7 @@
 			body.appendChild(planet);
 		}
 
-		planetNames.forEach(createPlanet);
+		for (const planetName of planetNames) createPlanet(planetName);
 		const planets = document.querySelectorAll('.planet');
 		let cursorX = 0;
 		let cursorY = 0;
@@ -107,14 +107,15 @@
 
 			clearTimeout(idleTimer);
 
-			planets.forEach((planet, index) => {
+			for (let index = 0; index < planets.length; index++) {
+				const planet = planets[index];
 				const delay = index * 50;
 				setTimeout(() => {
 					planet.style.left = `${event.pageX}px`;
 					planet.style.top = `${event.pageY}px`;
 					planet.style.transform = `scale(${1 + index * 0.01})`;
 				}, delay);
-			});
+			}
 
 			idleTimer = setTimeout(() => {
 				isMoving = false;
@@ -125,7 +126,8 @@
 		function startCircling() {
 			if (!isMoving) {
 				angle += 0.01;
-				planets.forEach((planet, index) => {
+				for (let index = 0; index < planets.length; index++) {
+					const planet = planets[index];
 					const offsetX = radius * Math.cos(angle + index);
 					const offsetY = radius * Math.sin(angle + index);
 					
@@ -134,7 +136,7 @@
 					planet.style.top = `${cursorY + offsetY}px`;
 					planet.style.transform = `scale(${1 + index * 0.01})`;
 					setTimeout(() => {planet.style.transition = 'none';}, 1000)
-				});
+				}
 				requestAnimationFrame(startCircling);
 			}
 		}

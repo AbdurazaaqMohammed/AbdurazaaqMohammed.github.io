@@ -1321,14 +1321,15 @@
 
 			const tiles = [...row.children];
 			const stagger = 150;
-			tiles.forEach((tile, i) => {
+			for (let i = 0; i < tiles.length; i++) {
+				const tile = tiles[i];
 				setTimeout(() => {
 					tile.classList.add('reveal', 'r-' + result[i]);
 					if (i === wordLength - 1) {
 						setTimeout(finishReveal, 540);
 					}
 				}, i * stagger);
-			});
+			}
 
 			function finishReveal() {
 				revealing = false;
@@ -1356,14 +1357,15 @@
 			line.setAttribute('x1', pts[0][0]); line.setAttribute('y1', pts[0][1]);
 			line.setAttribute('x2', pts[pts.length - 1][0]); line.setAttribute('y2', pts[pts.length - 1][1]);
 			svg.appendChild(line);
-			pts.forEach(([x, y], i) => {
+			for (let i = 0; i < pts.length; i++) {
+				const [x, y] = pts[i];
 				const dot = document.createElementNS(ns, 'circle');
 				dot.setAttribute('cx', x); dot.setAttribute('cy', y);
 				dot.setAttribute('r', 2.2);
 				dot.style.opacity = 0;
 				dot.style.animation = 'twinkle 2.4s ease-in-out ' + (0.25 * i) + 's infinite alternate';
 				svg.appendChild(dot);
-			});
+			}
 			row.appendChild(svg);
 			// draw the line in
 			const len = Math.hypot(pts[pts.length - 1][0] - pts[0][0], pts[pts.length - 1][1] - pts[0][1]);

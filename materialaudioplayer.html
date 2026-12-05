@@ -333,7 +333,7 @@
 			const themeIcons = document.getElementsByClassName('theme-icon');
 			
 			document.body.classList.remove('light-mode', 'dark-mode', 'black-mode');
-			themeIcons.forEach(icon => icon.classList.remove('active'));
+			for (const icon of themeIcons) icon.classList.remove('active');
 			themeIcons[themeValue].classList.add('active');
 			
 				let previousStyleTag = document.getElementById('themeStyles');
@@ -511,7 +511,7 @@
 				audioPlayer.play();
 				
 				const items = playlistEl.querySelectorAll('li');
-				items.forEach(item => item.classList.remove('active'));
+				for (const item of items) item.classList.remove('active');
 				const activeItem = [...items].find(item => item.textContent.includes(fileName));
 				if (activeItem) activeItem.classList.add('active');
 				playPauseBtn.innerHTML = '<i class="material-icons">pause</i>';		}

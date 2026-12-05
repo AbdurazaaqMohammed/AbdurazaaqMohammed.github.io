@@ -114,7 +114,7 @@
 		});
 
 		function animate() {
-			stars.forEach(star => star.update());
+			for (const star of stars) star.update();
 			const now = Date.now();
 			trailParticles = trailParticles.filter(particle => {
 				const age = now - particle.born;

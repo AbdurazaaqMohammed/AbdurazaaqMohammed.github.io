@@ -1280,14 +1280,15 @@
 		function renderNextBlocks(isRefill = false) {
 			const container = document.getElementById('nextBlocks');
 			container.innerHTML = '';
-			currentShapes.forEach((entry, index) => {
+			for (let index = 0; index < currentShapes.length; index++) {
+				const entry = currentShapes[index];
 				const piece = document.createElement('div');
 				piece.className = 'block-shape' + (entry ? '' : ' used');
 				piece.dataset.shapeIndex = index;
 				if (!entry) {
 					piece.setAttribute('aria-hidden', 'true');
 					container.appendChild(piece);
-					return;
+					continue;
 				}
 				piece.setAttribute('role', 'button');
 				piece.setAttribute('aria-label', 'Drag piece ' + (index + 1) + ' to the board');
@@ -1311,7 +1312,7 @@
 				}
 				piece.appendChild(grid);
 				container.appendChild(piece);
-			});
+			}
 			if (isRefill && !reducedMotion.matches) {
 				container.classList.remove('refilling');
 				void container.offsetWidth;
