@@ -321,8 +321,9 @@ function downloadText(filename, text) {
 function setTheme(name) {
 	document.body.className = name + '-mode';
 	document.getElementById('canvas').style.display = (name === 'stars') ? 'block' : 'none';
-	for (const b of qsa('.tr-theme-btn')) {
-		b.classList.toggle('active', b.dataset.theme === name);
+	for (const b of qsa('.tr-theme-bar .theme-switch-btn')) {
+		b.classList.toggle('active', b.dataset.themeValue === name);
+		b.setAttribute('aria-pressed', b.dataset.themeValue === name ? 'true' : 'false');
 	}
 	state.settings.theme = name;
 	saveSettings();
@@ -1245,7 +1246,7 @@ function bindEvents() {
 			toast('Errors copied');
 		} catch { toast('Copy failed'); }
 	});
-	for (const btn of qsa('.tr-theme-btn')) btn.addEventListener('click', () => setTheme(btn.dataset.theme));
+	for (const btn of qsa('.tr-theme-bar .theme-switch-btn')) btn.addEventListener('click', () => setTheme(btn.dataset.themeValue));
 	$('btn-unlock').addEventListener('click', doUnlock);
 	$('btn-lock').addEventListener('click', doLock);
 	$('btn-save-keys').addEventListener('click', saveKeys);

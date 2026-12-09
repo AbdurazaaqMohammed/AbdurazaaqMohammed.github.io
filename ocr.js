@@ -239,8 +239,8 @@
 		canvas.width = innerWidth; canvas.height = innerHeight;
 		stars = Array.from({ length: Math.min(140, Math.floor(innerWidth / 9)) }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.4 + .4, a: Math.random() * .5 + .15 })); paint();
 	}
-	function theme(value) { document.documentElement.dataset.theme = value; $('theme').value = value; try { localStorage.setItem('site-theme', value); } catch {} startStars(); }
-	$('theme').addEventListener('change', event => theme(event.target.value));
+	function theme(value) { document.documentElement.dataset.theme = value; for (const b of document.querySelectorAll('.theme-switch-btn')) { const on = b.dataset.themeValue === value; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); } try { localStorage.setItem('site-theme', value); } catch {} startStars(); }
+	for (const b of document.querySelectorAll('.theme-switch-btn')) b.addEventListener('click', () => theme(b.dataset.themeValue));
 	let saved; try { saved = localStorage.getItem('site-theme'); } catch {}
 	theme(['stars', 'light', 'dark'].includes(saved) ? saved : 'stars');
 	window.addEventListener('resize', startStars); document.addEventListener('visibilitychange', startStars); reduced.addEventListener('change', startStars);

@@ -1,7 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap'); 
 
-.site-theme-picker { position: fixed; top: 12px; right: 16px; z-index: 1000; display: flex; gap: 8px; align-items: center; padding: 7px 10px; border: 1px solid #656581; border-radius: 8px; background: #15172d; color: #e0e6ed; font-size: 11px; }
-.site-theme-picker select { font: inherit; color: inherit; background: inherit; border: 0; padding: 4px; }
+.site-theme-picker { position: fixed; top: 12px; right: 16px; z-index: 1000; display: flex; gap: 4px; align-items: center; padding: 4px 6px; border: 1px solid rgba(99, 102, 241, 0.25); border-radius: 8px; background: rgba(0, 0, 0, 0.45); color: #e0e6ed; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.site-theme-picker .theme-label { font-size: 11px; letter-spacing: 0.04em; color: #aeb8cf; padding: 0 4px; }
+.theme-switch-row { display: flex; gap: 4px; align-items: center; }
+.theme-switch-btn { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+.theme-switch-btn svg { width: 18px; height: 18px; }
+.theme-switch-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.theme-switch-btn.active { background: rgba(99, 102, 241, 0.3); border-color: rgba(99, 102, 241, 0.5); }
+body.site-themed[data-site-theme="light"] .site-theme-picker { background: #fff; color: #262936; border-color: #d7d8df; }
+body.site-themed[data-site-theme="light"] .site-theme-picker .theme-label { color: #62656a; }
+body.site-themed[data-site-theme="light"] .theme-switch-btn:hover { background: rgba(0, 0, 0, 0.06); }
+body.site-themed[data-site-theme="light"] .theme-switch-btn.active { background: rgba(81, 68, 165, 0.15); border-color: #5144a5; color: #4940a0; }
 body.site-themed[data-site-theme="light"] { color-scheme: light; background: #f5f5f2; color: #262936; }
 body.site-themed[data-site-theme="dark"] { color-scheme: dark; background: #151719; color: #e0e3e6; }
 body.site-themed:not([data-site-theme="stars"]) #canvas { display: none; }

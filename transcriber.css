@@ -98,37 +98,44 @@ body.light-mode .tr-logo { color: #4338ca; }
 
 .tr-theme-bar {
 	display: flex;
-	gap: 4px;
+	align-items: center;
+	gap: 6px;
 	background: rgba(0,0,0,0.45);
 	border-radius: var(--tr-radius-sm);
-	padding: 4px;
+	padding: 3px 8px 3px 6px;
 	backdrop-filter: blur(12px);
 	border: 1px solid rgba(99,102,241,0.25);
 }
 
-body.light-mode .tr-theme-bar { background: rgba(255,255,255,0.85); border-color: rgba(0,0,0,0.08); }
-body.dark-mode .tr-theme-bar { background: rgba(30,35,55,0.85); }
-body.black-mode .tr-theme-bar { background: rgba(20,20,20,0.9); }
+.tr-theme-bar .theme-label { font-size: 11px; letter-spacing: 0.04em; opacity: 0.75; }
 
-.tr-theme-btn {
-	width: 34px;
-	height: 34px;
-	border: none;
+.theme-switch-row { display: flex; gap: 4px; align-items: center; }
+
+.theme-switch-btn {
+	width: 32px;
+	height: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 1px solid transparent;
 	border-radius: 6px;
 	cursor: pointer;
 	background: transparent;
 	color: inherit;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	transition: all .2s;
+	transition: background .2s, border-color .2s;
 }
 
-.tr-theme-btn:hover { background: rgba(255,255,255,0.1); }
-.tr-theme-btn.active { background: rgba(99,102,241,0.35); border: 1px solid rgba(99,102,241,0.5); }
+.theme-switch-btn svg { width: 17px; height: 17px; }
 
-body.light-mode .tr-theme-btn:hover { background: rgba(0,0,0,0.06); }
-body.light-mode .tr-theme-btn.active { background: rgba(99,102,241,0.2); }
+.theme-switch-btn:hover { background: rgba(255,255,255,0.1); }
+.theme-switch-btn.active { background: rgba(99,102,241,0.35); border-color: rgba(99,102,241,0.5); }
+
+body.light-mode .tr-theme-bar { background: rgba(255,255,255,0.85); border-color: rgba(0,0,0,0.08); }
+body.dark-mode .tr-theme-bar { background: rgba(30,35,55,0.85); }
+body.black-mode .tr-theme-bar { background: rgba(20,20,20,0.9); }
+body.light-mode .theme-switch-btn:hover { background: rgba(0,0,0,0.06); }
+body.light-mode .theme-switch-btn.active { background: rgba(99,102,241,0.2); }
 
 .tr-card {
 	background: rgba(255,255,255,0.04);
@@ -232,6 +239,14 @@ body.light-mode .tr-card-header h2 { color: #4338ca; }
 
 @media (max-width: 768px) {
 	.keys-grid { grid-template-columns: 1fr; }
+	.tr-header { flex-wrap: wrap; gap: 10px; }
+	.tr-theme-bar { margin-left: auto; }
+}
+
+@media (max-width: 560px) {
+	.tr-theme-bar .theme-label { display: none; }
+	.tr-theme-bar { padding: 3px 4px; }
+	.theme-switch-btn { width: 30px; height: 30px; }
 }
 
 .tr-tabs-card { padding: 6px; }

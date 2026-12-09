@@ -74,23 +74,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
 	let frame = 0;
 	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-	const existingThemes = document.querySelector('.tf-theme-bar, .tr-theme-bar');
-	if (!existingThemes) {
+	const existingThemes = document.querySelector('.tf-theme-bar, .tr-theme-bar, .theme-switcher');
+	if (!existingThemes && window.ThemeSwitcher) {
 		document.body.classList.add('site-themed');
-		const picker = document.createElement('label');
+		const picker = document.createElement('div');
 		picker.className = 'site-theme-picker';
-		picker.textContent = 'Appearance ';
-		const select = document.createElement('select');
-		select.setAttribute('aria-label', 'Appearance');
-		for (const name of ['stars', 'light', 'dark']) {
-			const option = document.createElement('option'); option.value = name; option.textContent = name[0].toUpperCase() + name.slice(1); select.append(option);
-		}
-		const apply = value => { document.body.dataset.siteTheme = value; select.value = value; syncStars(); };
+		picker.setAttribute('role', 'group');
+		picker.setAttribute('aria-label', 'Theme');
+		const label = document.createElement('span');
+		label.className = 'theme-label';
+		label.textContent = 'Theme';
+		picker.append(label);
+
 		let saved; try { saved = localStorage.getItem('site-theme'); } catch {}
-		picker.append(select); document.body.append(picker);
-		select.addEventListener('change', () => { apply(select.value); try { localStorage.setItem('site-theme', select.value); } catch {} });
-		document.body.dataset.siteTheme = ['light', 'dark'].includes(saved) ? saved : 'stars';
-		select.value = document.body.dataset.siteTheme;
+		const current = ['light', 'dark'].includes(saved) ? saved : 'stars';
+		const apply = value => {
+			document.body.dataset.siteTheme = value;
+			switcher.setActive(value);
+			syncStars();
+		};
+		const switcher = window.ThemeSwitcher.create(
+			['stars', 'light', 'dark'],
+			value => {
+				apply(value);
+				try { localStorage.setItem('site-theme', value); } catch {}
+			},
+			{ label: 'Theme', className: 'theme-switch-row' }
+		);
+		switcher.element.classList.add('theme-switcher');
+		picker.append(switcher.element);
+		document.body.append(picker);
+		apply(current);
 	}
 	function starsEnabled() {
 		return !document.hidden && getComputedStyle(canvas).display !== 'none';
