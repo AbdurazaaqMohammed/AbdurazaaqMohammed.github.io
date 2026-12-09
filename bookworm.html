@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="stars">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<meta name="theme-color" content="#0a0e27">
+	<meta name="description" content="Link letters, find words, and keep the fire from reaching the bottom. Play Bookworm on your phone or computer.">
+	<link rel="icon" type="image/svg+xml" href="favicon.svg">
+	<title>Bookworm</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="bookworm.css">
+	<script>
+		try {
+			const preference = localStorage.getItem('bookworm.theme') || localStorage.getItem('wordle.theme');
+			const theme = preference ? JSON.parse(preference) : 'stars';
+			if (['stars', 'light', 'dark', 'black'].includes(theme)) document.documentElement.dataset.theme = theme;
+		} catch (error) { /* The default theme also works without storage. */ }
+	</script>
+	<script src="wordle-dict.js" defer></script>
+	<script src="bookworm-engine.js" defer></script>
+	<script src="bookworm.js" defer></script>
+</head>
+<body>
+	<svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+		<defs>
+			<symbol id="i-back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></symbol>
+			<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v15M12 5C8 2 3 3 2 4v14c3-1 7-1 10 2 3-3 7-3 10-2V4c-1-1-6-2-10 1Z"/></symbol>
+			<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 8.5a2.8 2.8 0 0 1 5.4 1c0 2-2.7 2.2-2.7 4M12 17h.01"/></symbol>
+			<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol>
+			<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+			<symbol id="i-enter" viewBox="0 0 24 24"><path d="M20 5v8H4m5-5-5 5 5 5"/></symbol>
+			<symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h10a7 7 0 0 1 7 7v3"/></symbol>
+			<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3.5-2 5-5m3-4c1.2-1.8 2.5-3 4-3h3m-4-4 4 4-4 4"/></symbol>
+			<symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 2H9s0-1-1-2Z"/></symbol>
+			<symbol id="i-new" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0 .2 5M20 4v6h-6"/></symbol>
+			<symbol id="i-fire" viewBox="0 0 24 24"><path d="M13 2c2 6-3 6 0 10 1-1 2-3 2-4 4 3 5 6 3 10-3 6-13 4-13-2 0-5 5-7 8-14Z"/></symbol>
+			<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.6l6.3-.9Z"/></symbol>
+			<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+			<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/></symbol>
+			<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+		</defs>
+	</svg>
+	<svg id="starfield" aria-hidden="true" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice">
+		<g class="constellation-lines" fill="none"><path d="m70 225 94-93 88 46 84-98 110 82M1020 145l86 49 110-90 97 146-58 88M76 766l124 51 86-100 95 64M1110 732l92-81 114 73-36 119"/></g>
+		<g fill="currentColor"><circle cx="70" cy="225" r="2.1"/><circle cx="164" cy="132" r="2.7"/><circle cx="252" cy="178" r="2"/><circle cx="336" cy="80" r="2.6"/><circle cx="446" cy="162" r="2"/><circle cx="1020" cy="145" r="2"/><circle cx="1106" cy="194" r="2.8"/><circle cx="1216" cy="104" r="2.2"/><circle cx="1313" cy="250" r="2.5"/><circle cx="1255" cy="338" r="2"/><circle cx="76" cy="766" r="2.2"/><circle cx="200" cy="817" r="2.8"/><circle cx="286" cy="717" r="2"/><circle cx="381" cy="781" r="2.4"/><circle cx="1110" cy="732" r="2"/><circle cx="1202" cy="651" r="2.8"/><circle cx="1316" cy="724" r="2.2"/><circle cx="1280" cy="843" r="2.3"/></g>
+		<g class="distant-stars" fill="currentColor"><circle cx="40" cy="60" r="1"/><circle cx="479" cy="54" r="1.4"/><circle cx="640" cy="125" r="1"/><circle cx="902" cy="74" r="1.2"/><circle cx="1380" cy="44" r="1"/><circle cx="535" cy="265" r="1"/><circle cx="800" cy="224" r="1.3"/><circle cx="920" cy="366" r="1"/><circle cx="104" cy="409" r="1.5"/><circle cx="289" cy="373" r="1"/><circle cx="1386" cy="461" r="1.5"/><circle cx="1218" cy="492" r="1"/><circle cx="34" cy="572" r="1"/><circle cx="183" cy="608" r="1.2"/><circle cx="425" cy="525" r="1"/><circle cx="1000" cy="557" r="1.3"/><circle cx="508" cy="735" r="1"/><circle cx="797" cy="762" r="1.5"/><circle cx="938" cy="884" r="1"/><circle cx="610" cy="904" r="1.4"/><circle cx="407" cy="901" r="1"/><circle cx="64" cy="919" r="1.2"/><circle cx="1392" cy="932" r="1"/></g>
+	</svg>
+	<div class="game-shell">
+		<header class="site-header">
+			<a class="home-link" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span>Home</span></a>
+			<div class="brand"><svg class="brand-mark icon" aria-hidden="true"><use href="#i-book"/></svg><div><h1>BOOKWORM</h1><p>One word leads to another.</p></div></div>
+			<nav class="header-actions" aria-label="Game information">
+				<button class="icon-button" id="help-button" type="button" aria-label="How to play" title="How to play"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button>
+				<button class="icon-button" id="settings-button" type="button" aria-label="Settings" title="Settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></button>
+			</nav>
+		</header>
+		<main id="game" aria-label="Bookworm game">
+			<section class="game-error panel" id="game-error" role="alert" hidden><h2 id="error-title">The game could not load</h2><p id="error-message">Reload this page to try again.</p><button class="button button-primary" id="retry-button" type="button">Reload page</button></section>
+			<noscript><p class="game-error panel">Turn on JavaScript in your browser, then reload this page to play Bookworm.</p></noscript>
+			<div class="game-layout" id="game-layout">
+				<section class="board-region" aria-label="Letter board and tile key">
+					<div class="board-topline"><span><span class="status-dot" aria-hidden="true"></span><span id="board-caption">Find your next word</span></span><span>7 × 7</span></div>
+					<div class="board-frame" id="board-frame">
+						<div class="board" id="board" role="group" aria-label="Letter board. Type a word, or use arrow keys and Space to select." aria-describedby="board-instructions"></div>
+						<svg class="board-path" id="board-path" viewBox="0 0 700 700" preserveAspectRatio="none" aria-hidden="true"><polyline id="path-line" points=""/></svg>
+					</div>
+					<div class="board-key"><span><span class="key-swatch bonus-swatch">2×</span>Bonus tile</span><span><svg class="icon fire-icon" aria-hidden="true"><use href="#i-fire"/></svg>Use fire to clear it</span></div>
+					<p class="sr-only" id="board-instructions">Link touching tiles, including diagonals. Use each tile once per word. Tap, drag, or type letters to select. Release a swipe or tap the last selected tile to submit. Tap an earlier selected tile to go back. Tap a tile that does not touch your last tile to start a new word. Words must have 3 to 10 letters. QU counts as two letters. Type Q then U for a QU tile. Backspace removes a letter. Enter submits. Fire moves every 8 seconds while you play. The clock pauses when a dialog opens or you leave this page.</p>
+				</section>
+				<div class="side-panel">
+					<section class="score-strip panel" aria-label="Game statistics">
+						<div class="stat main-stat"><span class="stat-label">Score</span><span class="stat-value" id="score">0</span></div>
+						<div class="stat"><span class="stat-label">Best</span><span class="stat-value" id="best-score">0</span></div>
+						<div class="stat"><span class="stat-label">Level</span><span class="stat-value" id="level">1</span></div>
+						<div class="stat"><span class="stat-label">Words</span><span class="stat-value" id="word-count">0</span></div>
+					</section>
+					<section class="selection-card panel" aria-labelledby="selection-title">
+						<div class="selection-heading"><div class="selection-label"><h2 class="eyebrow" id="selection-title">Your word</h2><span class="fire-clock" id="fire-clock" role="timer" aria-live="off" title="Fire moves every 8 seconds. The clock pauses when you leave or open a dialog."><svg class="icon" aria-hidden="true"><use href="#i-fire"/></svg><span id="fire-countdown">8s</span></span></div><span class="points-preview" id="points-preview">0 pts</span></div>
+						<p class="word-preview is-empty" id="selected-word">Make a word</p>
+						<p class="selection-message" id="selection-message">Tap, drag, or type 3–10 letters.</p>
+						<div class="selection-actions">
+							<button class="button button-primary" id="submit-button" type="button" aria-label="Submit word" disabled><span>Submit</span><svg class="icon" aria-hidden="true"><use href="#i-enter"/></svg></button>
+							<button class="button undo-button" id="undo-button" type="button" aria-label="Undo last tile" title="Undo last tile" disabled><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button>
+							<button class="button clear-button" id="clear-button" type="button" disabled>Clear</button>
+						</div>
+					</section>
+					<div class="action-bar" role="group" aria-label="Game actions">
+						<button class="button tool-button" id="shuffle-button" type="button" title="Shuffle letters. Fire stays in place. The clock keeps running."><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span>Shuffle</span></button>
+						<button class="button tool-button" id="hint-button" type="button" title="Show a word. No score cost."><svg class="icon" aria-hidden="true"><use href="#i-hint"/></svg><span>Hint</span></button>
+						<button class="button tool-button" id="new-game-button" type="button" aria-label="New game" title="New game"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg><span>New</span></button>
+					</div>
+					<details class="history-card panel" id="history-details" open>
+						<summary><span>Recent words</span><span class="history-summary-end"><span class="history-count" id="history-count">Last 8</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary>
+						<ol class="word-history" id="word-history" aria-label="Recent accepted words"><li class="history-empty">Your words will appear here.</li></ol>
+					</details>
+					<p class="save-note" id="save-note">Your progress saves on this device.</p>
+				</div>
+			</div>
+		</main>
+	</div>
+	<div class="toast" id="toast" aria-hidden="true" hidden></div>
+	<p class="sr-only" id="game-status" role="status" aria-live="polite" aria-atomic="true"></p>
+	<dialog id="help-dialog" class="game-dialog" aria-labelledby="help-title">
+		<div class="dialog-header"><div><p class="eyebrow">Game rules</p><h2 id="help-title">How to play</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close help"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+		<p class="dialog-lead">Find words. Keep the fire from the bottom.</p>
+		<ol class="help-rules">
+			<li><strong>Link touching letters.</strong> Tap or drag across tiles, or type a word. Diagonal moves count. Use each tile only once per word. Release a swipe or tap the last selected tile to submit. Tap an earlier tile to go back. Tap a tile that does not touch your last tile to start a new word.</li>
+			<li><strong>Make a word with 3–10 letters.</strong> QU is one tile but counts as two letters. Select Submit to collect the points shown.</li>
+			<li><strong>Look for longer words.</strong> Words with 5 or more letters add a bonus tile. A bonus tile doubles its letter value.</li>
+			<li><strong>Fire moves every 8 seconds.</strong> The clock keeps running while you choose words. If there is no fire, the next tick adds one at the top. Each 3-letter word also adds fire. Use a fire tile in a word to clear it. Fire at the bottom ends the game.</li>
+			<li><strong>Leave room for falling letters.</strong> After a word clears, letters fall and new tiles fill the gaps. Falling letters can carry fire to the bottom, too. Submitting a word does not add a timed fire step.</li>
+		</ol>
+		<div class="help-note"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><p><strong>Shuffle keeps fire in place.</strong> It does not reset the clock. Hint shows a word and costs no points. The clock pauses while a dialog is open or this page is hidden or has no focus. It resumes without skipping ahead.</p></div>
+		<details class="keyboard-help"><summary>Keyboard controls</summary><p>Type A–Z to choose a connected path for your word. Type Q then U for a QU tile. Backspace removes the last typed letter. Enter submits. Arrow keys move between tiles, and Space selects a tile. Undo removes the last tile. Escape or Clear starts a new word. Tab moves to other controls. Keyboard shortcuts do not run inside dialogs.</p></details>
+		<button class="button button-primary dialog-full-button" type="button" data-close-dialog>Got it</button>
+	</dialog>
+	<dialog id="settings-dialog" class="game-dialog" aria-labelledby="settings-title">
+		<div class="dialog-header"><div><p class="eyebrow">Appearance</p><h2 id="settings-title">Settings</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close settings"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+		<fieldset class="theme-fieldset"><legend>Theme</legend><div class="theme-options" role="group" aria-label="Page theme">
+			<button class="theme-option" type="button" data-theme-option="stars" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Stars</span></button>
+			<button class="theme-option" type="button" data-theme-option="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span></button>
+			<button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span>Dark</span></button>
+			<button class="theme-option" type="button" data-theme-option="black" aria-pressed="false"><svg class="icon black-theme-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><span>Black</span></button>
+		</div></fieldset>
+		<div class="storage-setting"><h3>Saved on this device</h3><p id="storage-status">Your current board and best score save in this browser. You can leave and come back to this game.</p></div>
+		<button class="button dialog-full-button" type="button" data-close-dialog>Done</button>
+	</dialog>
+	<dialog id="new-game-dialog" class="game-dialog small-dialog" aria-labelledby="new-game-title">
+		<div class="dialog-header"><h2 id="new-game-title">Start a new game?</h2><button class="icon-button" type="button" data-close-dialog aria-label="Close new game confirmation"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+		<p>This will replace your current board. Your best score stays.</p>
+		<div class="dialog-actions"><button class="button" type="button" data-close-dialog autofocus>Keep playing</button><button class="button button-primary" id="confirm-new-game" type="button">New game</button></div>
+	</dialog>
+	<dialog id="end-dialog" class="game-dialog small-dialog" aria-labelledby="end-title">
+		<div class="dialog-header"><p class="eyebrow">End of this chapter</p><button class="icon-button" type="button" data-close-dialog aria-label="Close game results"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+		<h2 id="end-title">The fire reached the bottom.</h2>
+		<div class="end-score"><span id="end-score">0</span><span>points</span></div>
+		<p id="end-summary"></p><p class="end-best" id="end-best"></p>
+		<div class="dialog-actions"><button class="button" type="button" data-close-dialog>View board</button><button class="button button-primary" id="play-again-button" type="button">Play again</button></div>
+	</dialog>
+</body>
+</html>

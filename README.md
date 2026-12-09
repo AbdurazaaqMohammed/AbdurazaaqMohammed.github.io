@@ -23,6 +23,9 @@ A simple click counter.
 ### [Wordle Clone](https://abdurazaaqmohammed.github.io/wordle)
 A customizable version of the classic Wordle game.
 
+### [Bookworm](https://abdurazaaqmohammed.github.io/bookworm)
+Connect nearby letters to make words. Clear fire tiles before they reach the bottom.
+
 ### [Block Blast](https://abdurazaaqmohammed.github.io/blockblast)
 Neon themed Block Blast puzzle game.
 
