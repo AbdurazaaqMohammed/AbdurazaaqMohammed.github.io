@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Android compatibility reference - Abdurazaaq Mohammed</title>
+	<meta name="description" content="An Android compatibility reference: version and API levels, SDK requirements, 32-bit and 64-bit ABIs, split APKs, and installation checks.">
+	<meta property="og:title" content="Android compatibility reference - Abdurazaaq Mohammed">
+	<meta property="og:description" content="Check Android API levels, SDK requirements, native ABIs, and split APKs before you install.">
+	<meta property="og:type" content="website">
+	<link rel="icon" type="image/svg+xml" href="favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="site-nav.css">
+	<link rel="stylesheet" href="resource-pages.css">
+	<script src="theme.js" defer></script>
+	<script src="resource-pages.js" defer></script>
+	<script src="site-nav.js" defer></script>
+</head>
+<body class="reading-page resource-page" data-site-theme="stars">
+	<nav class="resource-fallback" aria-label="Page navigation" data-site-nav-replace>
+		<a href="index.html">Abdurazaaq Mohammed</a>
+		<a href="tools.html">Tools directory</a>
+	</nav>
+	<header class="resource-hero" id="top">
+		<div>
+			<p class="resource-eyebrow"><span aria-hidden="true"></span> Android / Reference</p>
+			<h1>Android compatibility.</h1>
+			<p class="resource-intro">Check versions, API levels, and APK requirements before you install. Find what to check when an app will not work.</p>
+		</div>
+		<aside class="resource-hero-note" aria-label="Where to start">
+			<span class="resource-label">Start with three things</span>
+			<p>Check your Android version and the app’s minimum SDK. If the app has native libraries, check its supported ABIs too.</p>
+		</aside>
+	</header>
+	<main class="compat-layout" id="android-reference" tabindex="-1">
+		<aside class="resource-index">
+			<details class="resource-index-menu" open>
+				<summary>On this page <span aria-hidden="true">⌄</span></summary>
+				<nav aria-label="On this page">
+					<a href="#before-you-install"><span>01</span> Before you install</a>
+					<a href="#android-versions"><span>02</span> Versions &amp; API levels</a>
+					<a href="#sdk-requirements"><span>03</span> SDK requirements</a>
+					<a href="#cpu-architectures"><span>04</span> 32-bit, 64-bit &amp; ABIs</a>
+					<a href="#split-apks"><span>05</span> Split APKs</a>
+					<a href="#installation-problems"><span>06</span> Installation problems</a>
+					<a href="#older-devices"><span>07</span> Older devices &amp; security</a>
+					<a href="#sources"><span>08</span> Official sources</a>
+				</nav>
+			</details>
+			<div class="resource-index-related"><span class="resource-label">Related</span><a href="mpmanager.html">MP Manager <span aria-hidden="true">↗</span></a><a href="apk-modification.html">APK Modification guide <span aria-hidden="true">↗</span></a><a href="tools.html">Tools directory <span aria-hidden="true">→</span></a></div>
+		</aside>
+		<article class="compat-article" aria-label="Android compatibility reference">
+			<section class="resource-section" id="before-you-install" aria-labelledby="before-title">
+				<p class="resource-section-number">01 / Start here</p>
+				<h2 id="before-title">Before you install</h2>
+				<ol class="compat-checks">
+					<li><span class="compat-check-number" aria-hidden="true">1</span><h3>Check the device</h3><p>Open Settings → About phone → Android version. Names differ by device.</p></li>
+					<li><span class="compat-check-number" aria-hidden="true">2</span><h3>Check the APK</h3><p>Read the minimum Android version. For native code, check the ABI as well.</p></li>
+					<li><span class="compat-check-number" aria-hidden="true">3</span><h3>Use a trusted source</h3><p>Get the complete package from its developer. Back up important data before an update.</p></li>
+				</ol>
+				<p class="compat-note">A matching API level is only one check. Signing certificates, native libraries, required services, and hardware can also affect compatibility.</p>
+			</section>
+			<section class="resource-section" id="android-versions" aria-labelledby="versions-title">
+				<p class="resource-section-number">02 / Version lookup</p>
+				<h2 id="versions-title">Android versions and API levels</h2>
+				<p>An API level identifies an Android framework version. Compare this number with the app’s <code>minSdkVersion</code>.</p>
+				<div class="compat-table-wrap" role="region" aria-label="Android 5.0 to 17 API levels" tabindex="0">
+					<table class="compat-version-table">
+						<caption>Version mapping from <a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels">Android Developers</a>. Constants belong to <code>Build.VERSION_CODES</code>.</caption>
+						<thead><tr><th scope="col">Android version</th><th scope="col">API level</th><th scope="col">Developer constant</th></tr></thead>
+						<tbody>
+							<tr><th scope="row">Android 17</th><td>37</td><td><code>CINNAMON_BUN</code></td></tr>
+							<tr><th scope="row">Android 16</th><td>36</td><td><code>BAKLAVA</code></td></tr>
+							<tr><th scope="row">Android 15</th><td>35</td><td><code>VANILLA_ICE_CREAM</code></td></tr>
+							<tr><th scope="row">Android 14</th><td>34</td><td><code>UPSIDE_DOWN_CAKE</code></td></tr>
+							<tr><th scope="row">Android 13</th><td>33</td><td><code>TIRAMISU</code></td></tr>
+							<tr><th scope="row">Android 12L</th><td>32</td><td><code>S_V2</code></td></tr>
+							<tr><th scope="row">Android 12</th><td>31</td><td><code>S</code></td></tr>
+							<tr><th scope="row">Android 11</th><td>30</td><td><code>R</code></td></tr>
+							<tr><th scope="row">Android 10</th><td>29</td><td><code>Q</code></td></tr>
+							<tr><th scope="row">Android 9</th><td>28</td><td><code>P</code></td></tr>
+							<tr><th scope="row">Android 8.1</th><td>27</td><td><code>O_MR1</code></td></tr>
+							<tr><th scope="row">Android 8.0</th><td>26</td><td><code>O</code></td></tr>
+							<tr><th scope="row">Android 7.1</th><td>25</td><td><code>N_MR1</code></td></tr>
+							<tr><th scope="row">Android 7.0</th><td>24</td><td><code>N</code></td></tr>
+							<tr><th scope="row">Android 6.0</th><td>23</td><td><code>M</code></td></tr>
+							<tr><th scope="row">Android 5.1</th><td>22</td><td><code>LOLLIPOP_MR1</code></td></tr>
+							<tr><th scope="row">Android 5.0</th><td>21</td><td><code>LOLLIPOP</code></td></tr>
+						</tbody>
+					</table>
+				</div>
+				<details class="compat-legacy">
+					<summary>Older versions <span>Android 1.0–4.4W</span></summary>
+					<div class="compat-table-wrap" role="region" aria-label="Android 1.0 to 4.4W API levels" tabindex="0">
+						<table class="compat-version-table">
+							<caption>Earlier Android version mappings.</caption>
+							<thead><tr><th scope="col">Android version</th><th scope="col">API level</th><th scope="col">Developer constant</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">Android 4.4W</th><td>20</td><td><code>KITKAT_WATCH</code></td></tr>
+								<tr><th scope="row">Android 4.4</th><td>19</td><td><code>KITKAT</code></td></tr>
+								<tr><th scope="row">Android 4.3</th><td>18</td><td><code>JELLY_BEAN_MR2</code></td></tr>
+								<tr><th scope="row">Android 4.2</th><td>17</td><td><code>JELLY_BEAN_MR1</code></td></tr>
+								<tr><th scope="row">Android 4.1</th><td>16</td><td><code>JELLY_BEAN</code></td></tr>
+								<tr><th scope="row">Android 4.0.3–4.0.4</th><td>15</td><td><code>ICE_CREAM_SANDWICH_MR1</code></td></tr>
+								<tr><th scope="row">Android 4.0–4.0.2</th><td>14</td><td><code>ICE_CREAM_SANDWICH</code></td></tr>
+								<tr><th scope="row">Android 3.2</th><td>13</td><td><code>HONEYCOMB_MR2</code></td></tr>
+								<tr><th scope="row">Android 3.1</th><td>12</td><td><code>HONEYCOMB_MR1</code></td></tr>
+								<tr><th scope="row">Android 3.0</th><td>11</td><td><code>HONEYCOMB</code></td></tr>
+								<tr><th scope="row">Android 2.3.3–2.3.7</th><td>10</td><td><code>GINGERBREAD_MR1</code></td></tr>
+								<tr><th scope="row">Android 2.3–2.3.2</th><td>9</td><td><code>GINGERBREAD</code></td></tr>
+								<tr><th scope="row">Android 2.2</th><td>8</td><td><code>FROYO</code></td></tr>
+								<tr><th scope="row">Android 2.1</th><td>7</td><td><code>ECLAIR_MR1</code></td></tr>
+								<tr><th scope="row">Android 2.0.1</th><td>6</td><td><code>ECLAIR_0_1</code></td></tr>
+								<tr><th scope="row">Android 2.0</th><td>5</td><td><code>ECLAIR</code></td></tr>
+								<tr><th scope="row">Android 1.6</th><td>4</td><td><code>DONUT</code></td></tr>
+								<tr><th scope="row">Android 1.5</th><td>3</td><td><code>CUPCAKE</code></td></tr>
+								<tr><th scope="row">Android 1.1</th><td>2</td><td><code>BASE_1_1</code></td></tr>
+								<tr><th scope="row">Android 1.0</th><td>1</td><td><code>BASE</code></td></tr>
+							</tbody>
+						</table>
+					</div>
+				</details>
+				<p class="compat-small-note">This table includes Android 17 / API 37 as listed by Android Developers. A listed version does not imply availability for your device or ongoing security support.</p>
+			</section>
+			<section class="resource-section" id="sdk-requirements" aria-labelledby="sdk-title">
+				<p class="resource-section-number">03 / App requirements</p>
+				<h2 id="sdk-title">Minimum, target, and compile SDK</h2>
+				<p>These values do different jobs. A high target or compile SDK does not, by itself, mean that an app needs that Android version.</p>
+				<dl class="compat-definitions">
+					<div><dt><code>minSdkVersion</code><span>Minimum SDK</span></dt><dd>The lowest Android API level the app supports. A device below this level cannot normally install the app.</dd></div>
+					<div><dt><code>targetSdkVersion</code><span>Target SDK</span></dt><dd>The API level the app was designed and tested for. Android uses it to apply compatibility behavior. It is not the minimum Android version.</dd></div>
+					<div><dt><code>compileSdk</code><span>Compile SDK</span></dt><dd>The API level used to build the app. It controls which Android APIs the code can reference. Code must still handle APIs that are absent on older supported devices.</dd></div>
+				</dl>
+				<p class="compat-note"><strong>Example:</strong> An app with <code>minSdkVersion 23</code> and <code>targetSdkVersion 35</code> can support Android 6.0 / API 23. Its code and dependencies must handle that older system.</p>
+				<p>New Android versions can block apps with very old target SDKs. Changing a manifest value does not add missing APIs or make an app safe.</p>
+			</section>
+			<section class="resource-section" id="cpu-architectures" aria-labelledby="abi-title">
+				<p class="resource-section-number">04 / Native code</p>
+				<h2 id="abi-title">32-bit, 64-bit, and ABIs</h2>
+				<p>An ABI (application binary interface) defines how native code runs on a CPU architecture. If an APK contains native libraries, it needs an ABI that the device’s Android system supports.</p>
+				<div class="compat-table-wrap" role="region" aria-label="Common Android ABIs" tabindex="0">
+					<table class="compat-abi-table"><caption>Common ABIs used by Android native libraries.</caption><thead><tr><th scope="col">ABI</th><th scope="col">Architecture</th><th scope="col">Where it is used</th></tr></thead><tbody>
+						<tr><th scope="row"><code>arm64-v8a</code></th><td>64-bit ARM</td><td>ARM64 Android systems.</td></tr>
+						<tr><th scope="row"><code>armeabi-v7a</code></th><td>32-bit ARM</td><td>32-bit ARM systems, and 64-bit systems that also support 32-bit ARM apps.</td></tr>
+						<tr><th scope="row"><code>x86_64</code></th><td>64-bit x86</td><td>x86-64 Android systems and emulators.</td></tr>
+						<tr><th scope="row"><code>x86</code></th><td>32-bit x86</td><td>x86 Android systems and emulators.</td></tr>
+					</tbody></table>
+				</div>
+				<ul class="resource-bullets">
+					<li>A 64-bit CPU does not guarantee a 64-bit Android system.</li>
+					<li>A 64-bit Android system does not guarantee 32-bit app support. A 64-bit-only device cannot load a 32-bit-only native library.</li>
+					<li>Apps without native libraries are usually not tied to a CPU ABI.</li>
+				</ul>
+				<p>With ADB available, run this command to list the ABIs supported by the Android system:</p>
+				<pre><code>adb shell getprop ro.product.cpu.abilist</code></pre>
+				<p class="compat-small-note">On older systems, check <code>ro.product.cpu.abi</code> too. Use the system’s ABI list, not only the CPU model, when you choose an APK.</p>
+			</section>
+			<section class="resource-section" id="split-apks" aria-labelledby="splits-title">
+				<p class="resource-section-number">05 / Package formats</p>
+				<h2 id="splits-title">Split APKs and app bundles</h2>
+				<p>An Android App Bundle (<code>.aab</code>) is a publishing format, not an installable APK. A store can deliver a base APK and device-specific split APKs from it.</p>
+				<ul class="resource-bullets">
+					<li>Install the base APK and all required splits as one set. Splits can contain code, native libraries, languages, or display resources.</li>
+					<li>Use splits from the same package and version, signed with the same signing certificate. Do not mix files from different releases.</li>
+					<li><code>.apks</code>, <code>.apkm</code>, and <code>.xapk</code> files are containers. Use a compatible installer. Renaming one to <code>.apk</code> does not convert it.</li>
+				</ul>
+				<p>ADB can install a split set together. This is an example, not a complete file list for every app:</p>
+				<pre><code>adb install-multiple base.apk split_config.arm64_v8a.apk split_config.en.apk</code></pre>
+				<p class="compat-small-note">Include every required split for that package and device, not just the files shown above.</p>
+				<p class="compat-note">Merging or editing a package can break it or change its signature. Prefer an original compatible release. See <a href="mpmanager/apk-tools.html">MP Manager’s APK tools</a> for package inspection and split tools.</p>
+			</section>
+			<section class="resource-section" id="installation-problems" aria-labelledby="install-title">
+				<p class="resource-section-number">06 / Troubleshooting</p>
+				<h2 id="install-title">When installation fails</h2>
+				<p>“App not installed” is not one diagnosis. If you use ADB, read the full error message to narrow down the cause.</p>
+				<dl class="compat-problems">
+					<div><dt><code>INSTALL_FAILED_OLDER_SDK</code></dt><dd>The device’s API level is below the app’s minimum SDK. Look for a compatible release from the developer.</dd></div>
+					<div><dt><code>INSTALL_FAILED_NO_MATCHING_ABIS</code></dt><dd>The native libraries do not match a supported device ABI. Choose the correct APK or ABI split.</dd></div>
+					<div><dt><code>INSTALL_FAILED_MISSING_SPLIT</code></dt><dd>A required split is missing. Get a complete, matching set and install it together.</dd></div>
+					<div><dt><code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code></dt><dd>An installed app with the same package name may use a different signing certificate. Use a correctly signed update. Uninstalling can erase app data; back up what you need before you remove an app.</dd></div>
+						<div><dt>Blocked because the app is too old</dt><dd>New Android versions restrict apps with old target SDKs. Android 15 blocks new installs that target below API 24; apps already installed can remain after a system upgrade. Get a supported app update. Do not disable device protections to force an unknown APK.</dd></div>
+					<div><dt>Parse error or a damaged package</dt><dd>Check the file format and download. Do not try to install a container as an APK. Check free storage and get a fresh copy from a trusted source.</dd></div>
+					<div><dt>Installs, then crashes</dt><dd>Installation does not prove full compatibility. Check for missing APIs, libraries, services, or hardware features. Use a supported release and report the issue to its developer.</dd></div>
+				</dl>
+				<p class="compat-note compat-caution">Allow “Install unknown apps” only for an installer you trust. Turn that permission off when you finish. Keep the device’s security protections on.</p>
+			</section>
+			<section class="resource-section" id="older-devices" aria-labelledby="security-title">
+				<p class="resource-section-number">07 / Security limits</p>
+				<h2 id="security-title">Older devices and security</h2>
+				<p>An app can install and still be unsafe or partly broken. A newer APK does not fix missing Android security patches.</p>
+				<ul class="resource-bullets">
+					<li>Check the Android security update date in Settings. The Android version alone does not show patch status.</li>
+					<li>Update policies depend on the device maker and model. Check the maker’s policy; this page does not label Android versions as supported.</li>
+					<li>Use supported software for banking, passwords, and other sensitive data. If your device no longer gets security fixes, consider a supported device or OS.</li>
+					<li>Some apps need Google Play services, a current WebView, specific hardware, or server support. Matching the API level and ABI is not enough.</li>
+				</ul>
+			</section>
+			<section class="resource-section compat-sources" id="sources" aria-labelledby="sources-title">
+				<p class="resource-section-number">08 / Read further</p>
+				<h2 id="sources-title">Official sources</h2>
+				<p>Use these Android documents for the full rules and current platform information.</p>
+				<ul class="resource-source-list">
+						<li><a href="https://developer.android.com/guide/topics/manifest/uses-sdk-element"><span>API levels and the <code>&lt;uses-sdk&gt;</code> element</span><span aria-hidden="true">↗</span></a><span>Android versions, minimum SDK, and target SDK.</span></li>
+					<li><a href="https://developer.android.com/reference/android/os/Build.VERSION_CODES">Build.VERSION_CODES <span aria-hidden="true">↗</span></a><span>API level constants used by Android code.</span></li>
+					<li><a href="https://developer.android.com/build#module-level">Android build settings <span aria-hidden="true">↗</span></a><span>Compile, minimum, and target SDK configuration.</span></li>
+					<li><a href="https://developer.android.com/ndk/guides/abis">Android NDK ABI guide <span aria-hidden="true">↗</span></a><span>Native architecture names and library packaging.</span></li>
+					<li><a href="https://developer.android.com/reference/android/os/Build#SUPPORTED_ABIS">Build.SUPPORTED_ABIS <span aria-hidden="true">↗</span></a><span>The ABIs supported by an Android device.</span></li>
+					<li><a href="https://developer.android.com/guide/app-bundle">Android App Bundles <span aria-hidden="true">↗</span></a><span>Base, feature, and configuration APKs.</span></li>
+					<li><a href="https://developer.android.com/tools/bundletool">bundletool <span aria-hidden="true">↗</span></a><span>Build APK sets and install them on a device.</span></li>
+					<li><a href="https://developer.android.com/about/versions/14/behavior-changes-all#minimum-target-api-level">Android 14 minimum target SDK rule <span aria-hidden="true">↗</span></a><span>See also the <a href="https://developer.android.com/about/versions/15/behavior-changes-all#minimum-target-api-level">Android 15 rule</a>. Later versions can add further restrictions.</span></li>
+					<li><a href="https://source.android.com/docs/security/bulletin">Android Security Bulletins <span aria-hidden="true">↗</span></a><span>Security fixes and patch level information.</span></li>
+				</ul>
+			</section>
+		</article>
+	</main>
+	<footer class="resource-footer"><a href="tools.html">Browse the tools directory <span aria-hidden="true">←</span></a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
