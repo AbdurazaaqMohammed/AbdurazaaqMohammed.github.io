@@ -81,11 +81,6 @@ document.addEventListener("DOMContentLoaded", () => {
 		picker.className = 'site-theme-picker';
 		picker.setAttribute('role', 'group');
 		picker.setAttribute('aria-label', 'Theme');
-		const label = document.createElement('span');
-		label.className = 'theme-label';
-		label.textContent = 'Theme';
-		picker.append(label);
-
 		let saved; try { saved = localStorage.getItem('site-theme'); } catch {}
 		const current = ['light', 'dark'].includes(saved) ? saved : 'stars';
 		const apply = value => {
@@ -103,7 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
 		);
 		switcher.element.classList.add('theme-switcher');
 		picker.append(switcher.element);
-		document.body.append(picker);
+		const themeSlot = document.querySelector('[data-site-theme-slot]') || document.querySelector('header') || document.body;
+		themeSlot.append(picker);
 		apply(current);
 	}
 	function starsEnabled() {
@@ -139,6 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	window.addEventListener('resize', () => {
 		canvas.width = window.innerWidth;
 		canvas.height = window.innerHeight;
+		syncStars();
 	});
 
 	const observerOptions = {

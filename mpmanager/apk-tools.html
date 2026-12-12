@@ -13,73 +13,66 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="stylesheet" href="../style.css">
 	<script src="../theme.js"></script>
-	<link rel="stylesheet" href="../mpmanager/docs.css?v=2">
+	<link rel="stylesheet" href="../site-nav.css">
+	<link rel="stylesheet" href="../mpmanager/docs.css?v=3">
+	<script src="../site-nav.js" defer></script>
 </head>
-<body data-page="apk-tools">
-	<canvas id="canvas"></canvas>
+<body class="mp-docs" data-page="apk-tools">
+	<canvas id="canvas" aria-hidden="true"></canvas>
 	<script src="../script.js"></script>
 
-	<div class="content-wrapper">
-		<header>
-			<h2>Abdurazaaq Mohammed</h2>
-		</header>
-
-		<nav>
-			<ul>
-				<li><a class="anim-button" href="../index.html">About Me</a></li>
-				<li><a class="anim-button" href="../mpmanager.html">MP Manager</a></li>
-				<li><a class="anim-button" href="../apk-modification.html">APK Modification</a></li>
-				<li><a class="anim-button" href="../blog.html">Blog</a></li>
-			</ul>
-		</nav>
-
-		<main>
-<section id="hero" class="hero">
-				<img class="app-icon" src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="MP Manager icon">
-				<h2>MP Manager</h2>
-				<p class="hero-tagline">A free dual pane, Material Design file manager for Android with focus on APKs and the goal to be an open source alternative to MT Manager.</p>
-				<div class="hero-badges">
-					<a class="badge download" href="https://github.com/AbdurazaaqMohammed/MP-Manager/releases">Download</a>
-					<a class="badge" href="https://github.com/AbdurazaaqMohammed/MP-Manager">GitHub <span class="star-count" data-repo="MP-Manager">★ ~</span></a>
-					<a class="badge" href="https://t.me/MP_Manager_Discussion">Telegram Discussion</a>
-				</div>
-				<div class="hero-screens">
-					<img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/Ss1.png" alt="MP Manager screenshot">
-					<img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/Ss2.png" alt="MP Manager screenshot">
-				</div>
-			</section>
-
+	<div class="content-wrapper docs-wrapper">
+		<main id="docs-main" tabindex="-1">
 			<div class="docs-layout">
 				<aside class="docs-sidebar">
-					<h2>Documentation</h2>
-					<ul>
-						<li><a href="../mpmanager.html">Overview</a></li>
-						<li><a href="../mpmanager/file-manager.html">File Manager</a></li>
-						<li><a href="../mpmanager/network.html">Network</a></li>
-						<li><a href="../mpmanager/media.html">Media</a></li>
-						<li><a class="active" href="../mpmanager/apk-tools.html">APK Tools</a></li>
-						<li><a href="../mpmanager/editors.html">Editors</a></li>
-						<li><a href="../mpmanager/tools.html">Tools</a></li>
-						<li><a href="../mpmanager/ai-mcp.html">AI and MCP</a></li>
-						<li><a href="../mpmanager/changelog.html">Changelog</a></li>
-					</ul>
+					<a class="docs-brand" href="../mpmanager.html"><img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="" width="34" height="34"><span><strong>MP Manager</strong><span>Documentation</span></span></a>
+					<details class="docs-menu" open>
+						<summary class="docs-menu-toggle">Documentation <span class="docs-current-page">APK Tools</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+						<nav class="docs-nav" aria-label="Documentation">
+							<ul>
+								<li><a href="../mpmanager.html">Overview</a></li>
+								<li><a href="../mpmanager/file-manager.html">File Manager</a></li>
+								<li><a href="../mpmanager/network.html">Network</a></li>
+								<li><a href="../mpmanager/media.html">Media</a></li>
+								<li><a class="active" href="../mpmanager/apk-tools.html">APK Tools</a></li>
+								<li><a href="../mpmanager/editors.html">Editors</a></li>
+								<li><a href="../mpmanager/tools.html">Tools</a></li>
+								<li><a href="../mpmanager/ai-mcp.html">AI and MCP</a></li>
+								<li><a href="../mpmanager/changelog.html">Changelog</a></li>
+							</ul>
+						</nav>
+					</details>
+					<div class="docs-sidebar-footer">
+						<a href="https://github.com/AbdurazaaqMohammed/MP-Manager/releases">Download <span aria-hidden="true">↗</span></a>
+						<a href="https://github.com/AbdurazaaqMohammed/MP-Manager">Source code <span aria-hidden="true">↗</span></a>
+						<a href="https://t.me/MP_Manager_Discussion">Telegram discussion <span aria-hidden="true">↗</span></a>
+					</div>
 				</aside>
-				<div class="docs-content">
-					<noscript><p class="noscript-note">This documentation needs JavaScript. Read the README on <a href="https://github.com/AbdurazaaqMohammed/MP-Manager">GitHub</a> instead.</p></noscript>
-				</div>
+				<article class="docs-article" aria-labelledby="doc-title">
+					<nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../mpmanager.html">Documentation</a><span aria-hidden="true">/</span><span class="docs-page-label">APK Tools</span></nav>
+					<div class="docs-content">
+						<noscript><p class="noscript-note">This documentation needs JavaScript. Read the README on <a href="https://github.com/AbdurazaaqMohammed/MP-Manager">GitHub</a> instead.</p></noscript>
+					</div>
+				</article>
+				<aside class="docs-toc" aria-label="On this page">
+					<details class="toc-menu" open>
+						<summary>On this page <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+						<nav class="toc-nav" aria-label="Page sections"></nav>
+					</details>
+				</aside>
 			</div>
 		</main>
 	</div>
 
-	<div class="lightbox" id="lightbox" aria-hidden="true">
-		<button class="lightbox-btn lightbox-close" aria-label="Close">×</button>
-		<button class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">‹</button>
-		<img id="lightbox-img" src="" alt="">
-		<button class="lightbox-btn lightbox-next" aria-label="Next screenshot">›</button>
-		<div class="lightbox-caption" id="lightbox-caption"></div>
+	<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="App screenshots" aria-hidden="true" hidden>
+		<button type="button" class="lightbox-btn lightbox-close" aria-label="Close">×</button>
+		<button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous screenshot">‹</button>
+		<img id="lightbox-img" alt="">
+		<button type="button" class="lightbox-btn lightbox-next" aria-label="Next screenshot">›</button>
+		<div class="lightbox-caption" id="lightbox-caption" aria-live="polite"></div>
 	</div>
 
-	<script src="../mpmanager/pages.js?v=2"></script>
-	<script src="../mpmanager/app.js?v=1"></script>
+	<script src="../mpmanager/pages.js?v=3"></script>
+	<script src="../mpmanager/app.js?v=3"></script>
 </body>
 </html>

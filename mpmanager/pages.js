@@ -3,16 +3,22 @@ const MP_PAGES = {
 		title: 'MP Manager - Abdurazaaq Mohammed',
 		html: (u) => `
 					<div class="doc-header">
-						<h2>Overview</h2>
+						<h2>MP Manager</h2>
 						<p class="doc-intro">MP Manager is a free, open source file manager for Android. It browses and manages local, root and network storage in two panes, and ships a complete APK toolchain: signing, decompiling, dex and resource editing, patching and dumping. It runs on Android 6.0 and above, has no ads, and requires no account.</p>
+						<p>I built it as an alternative to MT Manager. The app uses a dual-pane Material Design layout.</p>
+						<div class="doc-actions">
+							<a class="doc-download" href="https://github.com/AbdurazaaqMohammed/MP-Manager/releases">Download MP Manager <span aria-hidden="true">↗</span></a>
+							<a href="https://github.com/AbdurazaaqMohammed/MP-Manager">GitHub <span aria-hidden="true">↗</span></a>
+							<a href="https://t.me/MP_Manager_Discussion">Telegram discussion <span aria-hidden="true">↗</span></a>
+						</div>
 					</div>
-					<div class="feature-grid">
-						<div class="feature-card">
-							<div class="feature-icon">
-								<svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg>
-							</div>
-							<h3>File Manager</h3>
+					<section id="topics" class="doc-section docs-topics">
+						<h3>Explore the documentation</h3>
+						<div class="topic-list">
+						<div class="topic-row">
+							<h4><a href="${u('file-manager')}">File Manager <span aria-hidden="true">→</span></a></h4>
 							<p>The core of the app: dual pane browsing, bookmarks, filtering and sorting, content search, archive handling, properties and checksums, recycle bin and root access.</p>
+							<details class="topic-details"><summary>Included features</summary>
 							<ul class="feature-list">
 								<li>Dual pane navigation with per-pane home folders</li>
 								<li>Advanced search inside files and archives</li>
@@ -20,14 +26,12 @@ const MP_PAGES = {
 								<li>Root, Shizuku and Dhizuku access to Android/data and system folders</li>
 								<li>Recycle bin, batch rename, conflict handling and checksums</li>
 							</ul>
-							<a href="${u('file-manager')}">Read more</a>
+							</details>
 						</div>
-						<div class="feature-card">
-							<div class="feature-icon">
-								<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-							</div>
-							<h3>Network</h3>
+						<div class="topic-row">
+							<h4><a href="${u('network')}">Network <span aria-hidden="true">→</span></a></h4>
 							<p>Browse remote storage in either pane. Save connections as profiles and pin them to the sidebar.</p>
+							<details class="topic-details"><summary>Included features</summary>
 							<ul class="feature-list">
 								<li>FTP server with FTPS (explicit and implicit TLS)</li>
 								<li>FTP, SFTP, WebDAV and SMB clients in one dialog</li>
@@ -35,14 +39,12 @@ const MP_PAGES = {
 								<li>SMB server discovery on the local network</li>
 								<li>Copy and move between local and network panes</li>
 							</ul>
-							<a href="${u('network')}">Read more</a>
+							</details>
 						</div>
-						<div class="feature-card">
-							<div class="feature-icon">
-								<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
-							</div>
-							<h3>Media</h3>
+						<div class="topic-row">
+							<h4><a href="${u('media')}">Media <span aria-hidden="true">→</span></a></h4>
 							<p>Audio, video and images open in the app, so previewing a file does not mean switching apps.</p>
+							<details class="topic-details"><summary>Included features</summary>
 							<ul class="feature-list">
 								<li>Audio and video player with a background mini player</li>
 								<li>Image viewer with swipe navigation</li>
@@ -50,14 +52,12 @@ const MP_PAGES = {
 								<li>EXIF editing including date taken and modified time</li>
 								<li>Full-screen PDF viewer, SVG and SVGZ images, and native Lottie previews</li>
 							</ul>
-							<a href="${u('media')}">Read more</a>
+							</details>
 						</div>
-						<div class="feature-card">
-							<div class="feature-icon">
-								<svg viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-							</div>
-							<h3>APK Tools</h3>
+						<div class="topic-row">
+							<h4><a href="${u('apk-tools')}">APK Tools <span aria-hidden="true">→</span></a></h4>
 							<p>Install, inspect, sign, decompile, edit, patch, and dump APK files.</p>
+							<details class="topic-details"><summary>Included features</summary>
 							<ul class="feature-list">
 								<li>Install, sign and merge split APKs (AntiSplit)</li>
 								<li>Dex editor, ARSC editor and manifest quick edit</li>
@@ -67,14 +67,12 @@ const MP_PAGES = {
 								<li>IL2CPP dumper, Jiagu unpacker and native library patcher</li>
 								<li>APK data multiplexing to shrink patched outputs</li>
 							</ul>
-							<a href="${u('apk-tools')}">Read more</a>
+							</details>
 						</div>
-						<div class="feature-card">
-							<div class="feature-icon">
-								<svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
-							</div>
-							<h3>Editors</h3>
+						<div class="topic-row">
+							<h4><a href="${u('editors')}">Editors <span aria-hidden="true">→</span></a></h4>
 							<p>Text, hex, and comparison tools for code, resources, archives, and DEX files.</p>
+							<details class="topic-details"><summary>Included features</summary>
 							<ul class="feature-list">
 								<li>Text editor with syntax highlighting and AXML decoding</li>
 								<li>Custom syntax import, JSON translation, and code formatting</li>
@@ -82,14 +80,12 @@ const MP_PAGES = {
 								<li>Compare text, ZIP/APK, resources.arsc and dex files</li>
 								<li>Export and import dex comparison results (.mtcr)</li>
 							</ul>
-							<a href="${u('editors')}">Read more</a>
+							</details>
 						</div>
-						<div class="feature-card">
-							<div class="feature-icon">
-								<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg>
-							</div>
-							<h3>Tools</h3>
+						<div class="topic-row">
+							<h4><a href="${u('tools')}">Tools <span aria-hidden="true">→</span></a></h4>
 							<p>Use system, media, and developer tools inside the app.</p>
+							<details class="topic-details"><summary>Included features</summary>
 							<ul class="feature-list">
 								<li>Command Shell, Smart App Ops, SetEdit</li>
 								<li>SQLite viewer and editor, Partition dumper, Boot image tools</li>
@@ -98,30 +94,36 @@ const MP_PAGES = {
 								<li>Theme editor, Tasks panel, and customizable bottom bar</li>
 								<li>Plugins and downloadable tool packs</li>
 							</ul>
-							<a href="${u('tools')}">Read more</a>
+							</details>
 						</div>
-						<div class="feature-card">
-							<div class="feature-icon">
-								<svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v1a4 4 0 0 0-4 4v1a4 4 0 0 0 4 4h.5"/><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1 4 4v1a4 4 0 0 1-4 4h-.5"/><path d="M12 2v18"/></svg>
-							</div>
-							<h3>AI and MCP</h3>
+						<div class="topic-row">
+							<h4><a href="${u('ai-mcp')}">AI and MCP <span aria-hidden="true">→</span></a></h4>
 							<p>A built-in Model Context Protocol server that lets AI tools drive the app's file, archive and APK engines from a conversation, with a strict access policy.</p>
+							<details class="topic-details"><summary>Included features</summary>
 							<ul class="feature-list">
 								<li>Streamable HTTP and SSE endpoints on the device</li>
 								<li>File, ZIP and APK tool groups</li>
 								<li>Java decompilation and native library analysis</li>
 								<li>Path rule access policy and optional bearer token</li>
 							</ul>
-							<a href="${u('ai-mcp')}">Read more</a>
+							</details>
 						</div>
 					</div>
-					<section id="whats-new" class="doc-section" style="margin-top: 34px;">
+					</section>
+					<section id="screenshots" class="doc-section">
+						<h3>App screenshots</h3>
+						<div class="overview-screens">
+							<button type="button" class="screenshot-thumb" aria-label="View first MP Manager screenshot"><img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/Ss1.png" alt="MP Manager screenshot 1" loading="lazy" width="190" height="410"></button>
+							<button type="button" class="screenshot-thumb" aria-label="View second MP Manager screenshot"><img src="https://raw.githubusercontent.com/AbdurazaaqMohammed/MP-Manager/main/images/Ss2.png" alt="MP Manager screenshot 2" loading="lazy" width="190" height="410"></button>
+						</div>
+					</section>
+					<section id="whats-new" class="doc-section">
 						<h3>What's planned for 1.1.4</h3>
 						<p>The planned update adds Privacy Audit, SFTP, Web Preview Studio, File Crypto, a full-screen PDF viewer, an ARM64 disassembler, and new editor and theme tools. It also improves file access, DEX comparison, performance, and Android 15 installer support. See the <a href="${u('changelog')}">changelog</a>.</p>
 					</section>
 					<section id="roadmap" class="doc-section">
 						<h3>Roadmap</h3>
-						<p class="doc-intro" style="margin-bottom: 16px;">The app is under active development. These are the areas currently being worked on.</p>
+						<p>The app is under active development. These are the areas currently being worked on.</p>
 						<div class="todo-grid">
 							<div class="todo-item">
 								<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>

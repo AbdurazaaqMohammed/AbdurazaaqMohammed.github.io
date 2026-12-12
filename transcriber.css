@@ -63,12 +63,14 @@ body.light-mode *::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,0
 	max-width: 1400px;
 	margin: 0 auto;
 	padding: 20px;
-	min-height: 100vh;
+	min-height: calc(100vh - var(--site-nav-height, 0px));
 	display: flex;
 	flex-direction: column;
 }
 
 .tr-header {
+	padding: 8px 0 20px;
+	text-align: left;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -83,6 +85,7 @@ body.light-mode *::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,0
 }
 
 .tr-title h1 {
+	color: inherit;
 	font-size: clamp(1.4rem, 4vw, 2rem);
 	font-weight: 400;
 	margin: 0;
@@ -138,6 +141,7 @@ body.light-mode .theme-switch-btn:hover { background: rgba(0,0,0,0.06); }
 body.light-mode .theme-switch-btn.active { background: rgba(99,102,241,0.2); }
 
 .tr-card {
+	padding: 0;
 	background: rgba(255,255,255,0.04);
 	border: 1px solid rgba(255,255,255,0.08);
 	border-radius: var(--tr-radius);

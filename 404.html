@@ -14,8 +14,9 @@
 			background: linear-gradient(180deg, #0a0e27, #1e1b4b, #312e81);
 			color: #e0e6ed;
 			display: flex;
+			flex-direction: column;
 			align-items: center;
-			justify-content: center;
+			justify-content: flex-start;
 			min-height: 100vh;
 			text-align: center;
 			margin: 0;
@@ -44,6 +45,8 @@
 			border-color: rgba(99, 102, 241, 0.7);
 			color: #fff;
 		}
+		.not-found { display: grid; align-content: center; justify-items: center; flex: 1; width: 100%; padding: 40px 24px; }
+		.not-found h1 { margin-top: 0; }
 	</style>
 	<script>
 		(function() {
@@ -53,12 +56,14 @@
 			}
 		})();
 	</script>
+	<link rel="stylesheet" href="/site-nav.css">
+	<script src="/site-nav.js" defer></script>
 </head>
 <body>
-	<div>
+	<main class="not-found">
 		<h1>404</h1>
 		<p>That page doesn't exist.</p>
-		<a href="index.html">Back to home</a>
-	</div>
+		<a href="/index.html">Back to home</a>
+	</main>
 </body>
 </html>

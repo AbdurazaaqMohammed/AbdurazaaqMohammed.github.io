@@ -273,8 +273,8 @@
 			position: relative;
 			z-index: 1;
 			width: min(100%, 560px);
-			min-height: 100vh;
-			min-height: 100svh;
+			min-height: calc(100vh - var(--site-nav-height, 0px));
+			min-height: calc(100svh - var(--site-nav-height, 0px));
 			margin: 0 auto;
 			padding: max(14px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
 			display: flex;
@@ -294,10 +294,7 @@
 		}
 
 		.theme-switcher {
-			position: absolute;
-			right: 0;
-			top: 50%;
-			transform: translateY(-50%);
+			position: static;
 			display: flex;
 			align-items: center;
 			gap: 4px;
@@ -734,7 +731,7 @@
 		@media (orientation: landscape) and (min-width: 640px) {
 			.game-container {
 				width: min(100%, 980px);
-				height: 100svh;
+				height: max(350px, calc(100svh - var(--site-nav-height, 0px)));
 				min-height: 0;
 				display: grid;
 				grid-template-columns: minmax(0, 1fr) minmax(240px, 0.9fr);
@@ -805,6 +802,8 @@
 			}
 		}
 	</style>
+	<link rel="stylesheet" href="site-nav.css">
+	<script src="site-nav.js" defer></script>
 </head>
 <body>
 	<canvas id="starfield" aria-hidden="true"></canvas>
@@ -813,7 +812,6 @@
 			<a class="home-link" href="index.html">← Home</a>
 			<h1 class="brand">BLOCK <span>BLAST</span></h1>
 			<div class="theme-switcher" role="group" aria-label="Theme">
-				<span class="theme-label">Theme</span>
 				<div class="theme-switch-row">
 					<button class="theme-switch-btn active" type="button" data-theme-value="stars" title="Stars" aria-label="Stars" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.3L21 10l-5.3 4.2L17 21l-5-3.8L7 21l1.3-6.8L3 10l6.6-1.7z"/></svg></button>
 					<button class="theme-switch-btn" type="button" data-theme-value="neon" title="Neon" aria-label="Neon" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></button>
@@ -1162,7 +1160,8 @@
 		function computeLayout() {
 			const root = document.documentElement;
 			const width = document.documentElement.clientWidth;
-			const height = window.innerHeight;
+			const navHeight = document.querySelector('.site-navigation')?.getBoundingClientRect().height || 0;
+			const height = Math.max(350, window.innerHeight - navHeight);
 			const landscape = width > height && width >= 640;
 			const gap = Math.max(2, Math.round(Math.min(width, height) * 0.007));
 			const pad = Math.max(5, Math.round(Math.min(width, height) * 0.016));
@@ -1703,6 +1702,7 @@
 		}
 
 		window.addEventListener('resize', computeLayout, { passive: true });
+		document.addEventListener('site-nav-resize', computeLayout);
 		window.addEventListener('orientationchange', computeLayout, { passive: true });
 
 		computeLayout();

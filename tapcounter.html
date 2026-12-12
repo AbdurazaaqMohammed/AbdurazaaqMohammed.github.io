@@ -7,17 +7,17 @@
 	<link rel="icon" type="image/svg+xml" href="favicon.svg">
 	<title>Tap Counter</title>
 	<style>
-		@font-face {
-			font-family: 'MyCustomFont';
-			src: url('https://files.catbox.moe/ap02k1.ttf') format('truetype');
-		}
 		body, input {
-			font-family: 'MyCustomFont', 'Poppins', sans-serif;
+			font-family: 'Space Grotesk', system-ui, sans-serif;
 			color: #87CEEB;
 			text-align: center;
 			background-color: black;
-			margin: 20px;
+			margin: 0;
 		}
+		body { min-height: 100vh; display: flex; flex-direction: column; }
+		.tap-workspace { flex: 1; padding: 32px 20px; }
+		.tap-workspace h1 { margin: 0; font-size: 20px; font-weight: 500; }
+		.tap-hint { margin: 8px 0; font-size: 12px; opacity: .7; }
 		body, #counter, label, .controls {
 			-webkit-touch-callout: none;
 			-webkit-user-select: none;
@@ -31,23 +31,35 @@
 			background-color: transparent;
 			padding: 20px;
 			margin: 20px auto;
-			display: inline-block;
+			display: block;
+			width: fit-content;
+			max-width: 100%;
+			overflow-wrap: anywhere;
+			line-height: 1.2;
+			font-variant-numeric: tabular-nums;
+			cursor: pointer;
 		}
 		.controls {
 			margin-top: 20px;
+			display: grid;
+			grid-template-columns: 1fr minmax(90px, 1fr);
+			align-items: center;
+			gap: 14px;
+			text-align: left;
 		}
 		label {
-			color: #87CEEB;
+			color: inherit;
 			display: inline-block;
-			margin: 10px;
+			margin: 0;
+			font-size: 13px;
 		}
 		.btn {
-			font-family: 'MyCustomFont', 'Poppins', sans-serif;
+			font-family: inherit;
 			position: relative;
 			background-color: #007BFF;
 			color: white;
 			border: none;
-			padding: 5px 10px;
+			padding: 10px 24px;
 			border-radius: 5px;
 			cursor: pointer;
 			transition: background-color 0.3s ease;
@@ -90,26 +102,36 @@
 			height: 100%;
 		}
 		.footer {
-			position: fixed;
-			bottom: 0;
-			width: 100%;
+			box-sizing: border-box;
+			width: min(460px, calc(100% - 40px));
+			margin: 0 auto 28px;
+			padding: 24px;
+			border: 1px solid #8884;
+			border-radius: 12px;
 			text-align: center;
 		}
+		.controls input { max-width: 100%; min-width: 0; accent-color: #a89bdf; }
+		.controls input[type="color"] { width: 48px; height: 32px; padding: 2px; border: 1px solid #8886; border-radius: 5px; }
+		:is(button, input, #counter):focus-visible { outline: 2px solid #b5a6ec; outline-offset: 4px; }
 	</style>
+	<link rel="stylesheet" href="site-nav.css">
+	<script src="site-nav.js" defer></script>
 </head>
 <body>
 
-	<div id="counter">0</div>
+	<main class="tap-workspace">
+		<h1>Tap Counter</h1>
+		<p class="tap-hint">Tap the number or the space around it to count.</p>
+		<div id="counter" role="button" tabindex="0" aria-label="Add one">0</div>
+	</main>
 
 	<div class="footer">
 	<button class="btn" onclick="resetCounter()">Reset</button>
 		<div class="controls">
 			<label for="textSize">Text Size:</label>
 			<input type="range" id="textSize" min="20" max="400" value="100" oninput="updateTextSize()">
-			<br />
 			<label for="bgColor">Background Color:</label>
 			<input type="color" id="bgColor" value="#000000" onchange="updateBackgroundColor()">
-			<br />
 			<label for="textColor">Text Color:</label>
 			<input type="color" id="textColor" value="#87CEEB" onchange="updateTextColor()">
 		</div>
@@ -164,10 +186,20 @@
 			restoreSettings();
 		};
 
-		document.onclick = function(event) {
-			// Checking if the click is not on buttons or input elements
-			!event.target.matches('input, button, label') && localStorage.setItem('counter', document.getElementById('counter').textContent = count++);
+		function incrementCounter() {
+			count += 1;
+			document.getElementById('counter').textContent = count;
+			localStorage.setItem('counter', count);
 		}
+		document.addEventListener('click', event => {
+			if (event.target.closest('input, button, label, a, summary, .site-navigation, .footer')) return;
+			incrementCounter();
+		});
+		document.getElementById('counter').addEventListener('keydown', event => {
+			if (event.key !== 'Enter' && event.key !== ' ') return;
+			event.preventDefault();
+			incrementCounter();
+		});
 		
 		window.StatusBar && StatusBar.hide();
 	</script>

@@ -1,39 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Simple image viewer - display images from URLs.">
 	<link rel="icon" type="image/svg+xml" href="favicon.svg">
 	<title>Image Viewer</title>
+	<style>
+		* { box-sizing: border-box; }
+		body { margin: 0; min-height: 100vh; background: #101219; color: #eeedf4; font: 14px/1.7 'Space Grotesk', system-ui, sans-serif; }
+		.image-viewer { width: min(1100px, calc(100% - 40px)); margin: 48px auto; }
+		h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 48px); font-weight: 500; letter-spacing: -.05em; }
+		.image-viewer > p { color: #a8a9b9; margin: 0 0 28px; }
+		#viewer-form { padding: 24px; border: 1px solid #363646; border-radius: 12px; background: #1a1c28; }
+		#viewer-form label { display: block; margin-bottom: 10px; font-size: 12px; }
+		.viewer-inputs { display: flex; flex-wrap: wrap; gap: 10px; }
+		#urlInput { min-width: 0; flex: 1 1 280px; padding: 13px; border: 1px solid #444253; border-radius: 6px; background: #11131e; color: inherit; font: inherit; }
+		.image-viewer button { padding: 12px 18px; border: 1px solid #c9bdee; border-radius: 6px; background: #c9bdee; color: #282136; font: inherit; cursor: pointer; }
+		.image-viewer :is(input, button):focus-visible { outline: 2px solid #c9bdee; outline-offset: 4px; }
+		#viewer-status { margin: 16px 0; color: #d4c8eb; }
+		#image-results { display: grid; gap: 24px; margin-top: 24px; }
+		#image-results img { display: block; max-width: 100%; height: auto; margin: auto; border-radius: 6px; }
+		[hidden] { display: none !important; }
+	</style>
+	<link rel="stylesheet" href="site-nav.css">
+	<script src="site-nav.js" defer></script>
 </head>
-<style>
-	body {
-		background-color: black;
-		color: white;
-	}
-</style>
 <body>
-	<input type="text" id="urlInput" placeholder="Enter image URLs separated by commas">
-	<button id="displayButton" onclick="displayImages()">Display Images</button>
+	<main class="image-viewer">
+		<h1>Image Viewer</h1>
+		<p>Open one image or a group of images from their links.</p>
+		<form id="viewer-form">
+			<label for="urlInput">Image URLs, separated by commas</label>
+			<div class="viewer-inputs"><input type="text" id="urlInput" placeholder="https://example.com/image.jpg" required><button id="displayButton" type="submit">Display images</button></div>
+		</form>
+		<p id="viewer-status" role="status"></p>
+		<button id="new-images" type="button" hidden>Load other images</button>
+		<div id="image-results"></div>
+	</main>
 
 	<script>
 		function displayImages(imageUrls) {
 			if (!imageUrls) {
 				imageUrls = document.getElementById('urlInput').value;
 			}
-			if (imageUrls) {
-				const urls = imageUrls.split(',');
+			const urls = (imageUrls || '').split(',').map(value => value.trim()).filter(Boolean);
+			if (urls.length) {
+				document.getElementById('image-results').replaceChildren();
+				document.getElementById('viewer-status').textContent = '';
 				for (const url of urls) {
 					const img = document.createElement('img');
 					img.src = url.replaceAll("preview.redd", "i.redd").replace('%3A', ':').replaceAll('%2F', '/').split('%3F')[0].trim();
 					img.alt = 'Image from URL';
-					document.body.appendChild(img);
+					img.addEventListener('error', () => { document.getElementById('viewer-status').textContent = 'An image could not load. Check its URL and try again.'; });
+					document.getElementById('image-results').appendChild(img);
 				}
-				document.getElementById('urlInput').style.display = 'none';
-				document.getElementById('displayButton').style.display = 'none';
+				document.getElementById('viewer-form').hidden = true;
+				document.getElementById('new-images').hidden = false;
 			} else {
-				document.body.textContent = "Please provide valid image URLs.";
+				document.getElementById('viewer-status').textContent = 'Enter at least one image URL.';
 			}
 		}
+		document.getElementById('viewer-form').addEventListener('submit', event => { event.preventDefault(); displayImages(); });
+		document.getElementById('new-images').addEventListener('click', () => {
+			document.getElementById('viewer-form').hidden = false;
+			document.getElementById('new-images').hidden = true;
+			document.getElementById('urlInput').focus();
+		});
 
 		const queryString = window.location.search;
 		const urlParams = new URLSearchParams(queryString);

@@ -21,6 +21,8 @@
 	<script src="wordle-dict.js" defer></script>
 	<script src="bookworm-engine.js" defer></script>
 	<script src="bookworm.js" defer></script>
+	<link rel="stylesheet" href="site-nav.css">
+	<script src="site-nav.js" defer></script>
 </head>
 <body>
 	<svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -118,7 +120,7 @@
 	</dialog>
 	<dialog id="settings-dialog" class="game-dialog" aria-labelledby="settings-title">
 		<div class="dialog-header"><div><p class="eyebrow">Appearance</p><h2 id="settings-title">Settings</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Close settings"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-		<fieldset class="theme-fieldset"><legend>Theme</legend><div class="theme-options" role="group" aria-label="Page theme">
+		<fieldset class="theme-fieldset"><legend class="sr-only">Theme</legend><div class="theme-options" role="group" aria-label="Page theme">
 			<button class="theme-option" type="button" data-theme-option="stars" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Stars</span></button>
 			<button class="theme-option" type="button" data-theme-option="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span>Light</span></button>
 			<button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span>Dark</span></button>
