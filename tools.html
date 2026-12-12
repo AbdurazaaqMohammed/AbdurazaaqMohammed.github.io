@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Tools directory - Abdurazaaq Mohammed</title>
+	<meta name="description" content="Find browser tools for text, images, audio, and counting. Check how each tool processes your data, or explore MP Manager for Android.">
+	<meta property="og:title" content="Tools directory - Abdurazaaq Mohammed">
+	<meta property="og:description" content="Browser tools for text, images, audio, and counting, with clear data processing notes.">
+	<meta property="og:type" content="website">
+	<link rel="icon" type="image/svg+xml" href="favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="site-nav.css">
+	<link rel="stylesheet" href="resource-pages.css">
+	<script src="theme.js" defer></script>
+	<script src="resource-pages.js" defer></script>
+	<script src="site-nav.js" defer></script>
+</head>
+<body class="reading-page resource-page" data-site-theme="stars">
+	<nav class="resource-fallback" aria-label="Page navigation" data-site-nav-replace>
+		<a href="index.html">Abdurazaaq Mohammed</a>
+		<a href="android-compatibility.html">Android reference</a>
+	</nav>
+	<header class="resource-hero" id="top">
+		<div>
+			<p class="resource-eyebrow"><span aria-hidden="true"></span> The tools directory</p>
+			<h1>A tool for the task.</h1>
+			<p class="resource-intro">Edit text, extract words from images, work with audio, or keep count. Open a tool to get started.</p>
+		</div>
+		<aside class="resource-hero-note" aria-label="About data processing">
+			<span class="resource-label">Know where your data goes</span>
+			<p>Each card explains how the tool handles your input. In-browser processing does not mean that a page makes no network requests.</p>
+		</aside>
+	</header>
+	<main id="tools-main" tabindex="-1">
+		<section class="resource-section" id="browser-tools" aria-labelledby="browser-tools-title">
+			<div class="resource-section-heading">
+				<h2 id="browser-tools-title">Browser tools</h2>
+				<p id="tool-count" role="status" aria-live="polite" aria-atomic="true">6 browser tools</p>
+			</div>
+			<form class="directory-controls" id="tool-filters" role="search" aria-label="Find a browser tool" hidden>
+				<div class="directory-search">
+					<label for="tool-search">Search browser tools</label>
+					<div class="directory-search-field">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+						<input type="search" id="tool-search" name="q" placeholder="Try text, audio, or images" autocomplete="off" aria-controls="tool-list">
+					</div>
+				</div>
+				<div class="directory-filter-row">
+					<div class="directory-categories" role="group" aria-label="Filter by category">
+						<button type="button" data-tool-category="all" aria-pressed="true" aria-controls="tool-list">All tools</button>
+						<button type="button" data-tool-category="text" aria-pressed="false" aria-controls="tool-list">Text</button>
+						<button type="button" data-tool-category="images" aria-pressed="false" aria-controls="tool-list">Images</button>
+						<button type="button" data-tool-category="audio" aria-pressed="false" aria-controls="tool-list">Audio</button>
+						<button type="button" data-tool-category="utilities" aria-pressed="false" aria-controls="tool-list">Utilities</button>
+					</div>
+					<button class="directory-reset" type="button" data-tool-reset hidden>Clear filters</button>
+				</div>
+			</form>
+			<noscript><p class="resource-note">All six tools are listed below. Turn on JavaScript to search and filter this directory.</p></noscript>
+			<div class="directory-grid" id="tool-list">
+				<article class="directory-card" data-tool-categories="text" data-tool-search="write writing compare diff syntax find replace format files editor">
+					<div class="directory-card-top"><span class="directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M12 5v14M8 19h8M4 9V5M20 9V5"/></svg></span><span class="resource-label">Text</span></div>
+					<h3><a href="texteditor.html">Text Editor</a></h3>
+					<p class="directory-description">Write and edit text. Compare files, find and replace, and use syntax highlighting.</p>
+					<div class="directory-data"><strong><span class="directory-dot" aria-hidden="true"></span>In-browser processing</strong><p>Text processing stays in your browser. Open and save files on your device.</p></div>
+					<span class="directory-open" aria-hidden="true">Open tool <span>→</span></span>
+				</article>
+				<article class="directory-card" data-tool-categories="images text" data-tool-search="ocr image to text screenshot scan photo optical character recognition tesseract paste extract">
+					<div class="directory-card-top"><span class="directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M21 16v4a1 1 0 0 1-1 1h-4M8 21H4a1 1 0 0 1-1-1v-4M7 8h10M7 12h10M7 16h6"/></svg></span><span class="resource-label">Images / Text</span></div>
+					<h3><a href="ocr.html">Image to Text</a></h3>
+					<p class="directory-description">Extract editable text from screenshots, scans, and photos. Choose a file, paste an image, or load a URL.</p>
+					<div class="directory-data"><strong><span class="directory-dot" aria-hidden="true"></span>Local OCR · remote downloads</strong><p>Images are processed here, not uploaded. Engine and language files download from remote hosts. Image URLs contact their host.</p></div>
+					<span class="directory-open" aria-hidden="true">Open tool <span>→</span></span>
+				</article>
+				<article class="directory-card" data-tool-categories="audio text" data-tool-search="transcribe transcription speech voice recording summarize summary slides presentation gemini groq hugging face openrouter api">
+					<div class="directory-card-top"><span class="directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8 22h8"/></svg></span><span class="resource-label">Audio / Text</span></div>
+					<h3><a href="transcriber.html">Transcriber</a></h3>
+					<p class="directory-description">Turn audio into text. Summarize text and create shareable images or slides.</p>
+					<div class="directory-data directory-data-remote"><strong><span class="directory-dot" aria-hidden="true"></span>External APIs</strong><p>Transcription and summaries need your API keys. Audio or text goes to selected providers. Their data policies apply.</p></div>
+					<span class="directory-open" aria-hidden="true">Open tool <span>→</span></span>
+				</article>
+				<article class="directory-card" data-tool-categories="audio" data-tool-search="material music mp3 player playlist listen sound tracks loop files url">
+					<div class="directory-card-top"><span class="directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18V5l12-2v13M8 8l12-2"/><ellipse cx="5" cy="18" rx="3" ry="3"/><ellipse cx="17" cy="16" rx="3" ry="3"/></svg></span><span class="resource-label">Audio</span></div>
+					<h3><a href="materialaudioplayer.html">Material Audio Player</a></h3>
+					<p class="directory-description">Play audio from your files or a URL. Keep a playlist and loop a track.</p>
+					<div class="directory-data"><strong><span class="directory-dot" aria-hidden="true"></span>Local files + URL requests</strong><p>Tracks are stored in this browser for playback. Adding a URL requests the audio from its host.</p></div>
+					<span class="directory-open" aria-hidden="true">Open tool <span>→</span></span>
+				</article>
+				<article class="directory-card" data-tool-categories="images" data-tool-search="picture photo view image links url gallery">
+					<div class="directory-card-top"><span class="directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></svg></span><span class="resource-label">Images</span></div>
+					<h3><a href="imgviewer.html">Image Viewer</a></h3>
+					<p class="directory-description">View an image or a group of images from their links. Add several URLs at once.</p>
+					<div class="directory-data directory-data-remote"><strong><span class="directory-dot" aria-hidden="true"></span>Requests image URLs</strong><p>Your browser loads each image from its host. That host receives the request; this is not an offline viewer.</p></div>
+					<span class="directory-open" aria-hidden="true">Open tool <span>→</span></span>
+				</article>
+				<article class="directory-card" data-tool-categories="utilities" data-tool-search="tap counter count click tally number size color colour">
+					<div class="directory-card-top"><span class="directory-icon directory-number" aria-hidden="true">+1</span><span class="resource-label">Utilities</span></div>
+					<h3><a href="tapcounter.html">Tap Counter</a></h3>
+					<p class="directory-description">Tap to count. Change the number size and colors, or reset when you need to start again.</p>
+					<div class="directory-data"><strong><span class="directory-dot" aria-hidden="true"></span>Saved in this browser</strong><p>The count and display settings use local browser storage. Clearing site data removes them.</p></div>
+					<span class="directory-open" aria-hidden="true">Open tool <span>→</span></span>
+				</article>
+			</div>
+			<div class="directory-empty" id="tool-empty" hidden>
+				<span class="directory-empty-mark" aria-hidden="true">⌕</span>
+				<h3>No tools found</h3>
+				<p>Try another word or choose a different category.</p>
+				<button class="resource-button" type="button" data-tool-reset>Reset filters <span aria-hidden="true">↺</span></button>
+			</div>
+		</section>
+		<section class="resource-section directory-android" aria-labelledby="android-tools-title">
+			<div class="directory-android-heading"><span class="resource-label">For Android</span><h2 id="android-tools-title">MP Manager</h2><p>File management and APK tools for Android. Read the features, requirements, and download options.</p></div>
+			<div class="directory-android-links"><a class="resource-button" href="mpmanager.html">Explore MP Manager <span aria-hidden="true">→</span></a><a class="resource-text-link" href="android-compatibility.html">Android compatibility reference <span aria-hidden="true">↗</span></a></div>
+		</section>
+		<section class="resource-section directory-games" aria-labelledby="games-title">
+			<div class="resource-section-heading"><h2 id="games-title">Take a break</h2><p>Games, separate from the tools above</p></div>
+			<div class="directory-game-grid">
+				<a href="bookworm.html"><span><strong>Bookworm</strong><span>Connect letters to make words.</span></span><span aria-hidden="true">↗</span></a>
+				<a href="blockblast.html"><span><strong>Block Blast</strong><span>Place blocks and clear lines.</span></span><span aria-hidden="true">↗</span></a>
+				<a href="wordle.html"><span><strong>Wordle</strong><span>Find the hidden word.</span></span><span aria-hidden="true">↗</span></a>
+			</div>
+		</section>
+	</main>
+	<footer class="resource-footer"><a href="index.html">Abdurazaaq Mohammed</a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
