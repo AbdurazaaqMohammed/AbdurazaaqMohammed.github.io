@@ -121,20 +121,6 @@ const MP_PAGES = {
 						<h3>What's planned for 1.1.4</h3>
 						<p>The planned update adds Privacy Audit, SFTP, Web Preview Studio, File Crypto, a full-screen PDF viewer, an ARM64 disassembler, and new editor and theme tools. It also improves file access, DEX comparison, performance, and Android 15 installer support. See the <a href="${u('changelog')}">changelog</a>.</p>
 					</section>
-					<section id="roadmap" class="doc-section">
-						<h3>Roadmap</h3>
-						<p>The app is under active development. These are the areas currently being worked on.</p>
-						<div class="todo-grid">
-							<div class="todo-item">
-								<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-								Add a patcher to support multiple patch formats like APK Editor and Lucky Patcher
-							</div>
-							<div class="todo-item">
-								<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-								Add improvements to APK optimization
-							</div>
-						</div>
-					</section>
 					<div class="pager">
 						<span></span>
 						<a href="${u('file-manager')}"><span class="pager-label">Next</span><span class="pager-title">File Manager</span></a>
